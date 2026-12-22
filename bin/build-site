@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Build the Chatom website from site/, chatom.md and dictionary.sqlite.
+
+Usage: bin/build-site [--output DIR]     (default: build/chatom)
+
+Writes three self-contained pages, and touches nothing else in DIR:
+  index.html       the homepage, from site/home.html (in Chatom)
+  dictionary.html  every word in dictionary.sqlite
+  spec.html        the full text of chatom.md
+
+Exits 1 without writing anything if the homepage uses a word that is not valid
+Chatom, or if the spec has a § reference to a section that doesn't exist.
+"""
+
+import argparse
+import html
+import importlib.machinery
+import importlib.util
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+LOOKUP = ROOT / "bin" / "lookup"
+
+NAV = [("index.html", "Chatom"), ("dictionary.html", "Dictionary"),
+       ("spec.html", "Specification"),
+       ("https://github.com/tomdalling/chatom", "GitHub")]
+
+
+# --- Markdown ----------------------------------------------------------------
+# Handles only what chatom.md and the dictionary use: headings, paragraphs,
+# lists, tables, fenced code, rules, bold, italics and code spans.
+
+REF = re.compile(r"§(\d+(?:\.\d+)*)|Appendix ([A-C](?:\.\d+)?)")
+ITEM = re.compile(r"([-*]|\d+\.) +")
+SECTION = re.compile(r"\*\*(\d+(?:\.\d+)+)\b")
+
+
+def inline(text, page=""):
+    """Convert inline Markdown. References link to `page`, the spec's URL."""
+    codes = []
+
+    def stash(m):
+        code = m[2]
+        if len(m[1]) > 1 and code[0] == code[-1] == " ":
+            code = code[1:-1]
+        codes.append(f"<code>{html.escape(code, quote=False)}</code>")
+        return f"\0{len(codes) - 1}\0"
+
+    text = re.sub(r"(`+)(.+?)(?<!`)\1(?!`)", stash, text, flags=re.S)
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text, flags=re.S)
+    text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text, flags=re.S)
+    text = REF.sub(lambda m: f'<a href="{page}#s{m[1] or m[2]}">{m[0]}</a>', text)
+    return re.sub("\0(\\d+)\0", lambda m: codes[int(m[1])], text)
+
+
+def anchor(text):
+    m = SECTION.match(text)
+    return f' id="s{m[1]}"' if m else ""
+
+
+def indent_of(line):
+    return len(line) - len(line.lstrip())
+
+
+def cells(row):
+    return [c.strip() for c in row.strip().strip("|").split("|")]
+
+
+def table(rows):
+    head, body = cells(rows[0]), [cells(r) for r in rows[2:]]
+    if any(len(r) != len(head) for r in body):
+        sys.exit(f"build-site: uneven table in chatom.md: {rows[0]}")
+
+    def tr(row, tag):
+        return "<tr>" + "".join(f"<{tag}>{inline(c)}</{tag}>" for c in row) + "</tr>"
+
+    return ('<div class="table"><table>\n<thead>' + tr(head, "th") + "</thead>\n<tbody>\n"
+            + "\n".join(tr(r, "td") for r in body) + "\n</tbody></table></div>")
+
+
+def starts_block(line):
+    return bool(re.match(r"#+ |```|\||---+$", line) or ITEM.match(line))
+
+
+def blocks(lines, tight=False):
+    """Convert a list of lines to HTML. In a tight list item, paragraphs have
+    no <p> tags."""
+    out, i = [], 0
+    while i < len(lines):
+        line = lines[i]
+        if not line.strip():
+            i += 1
+        elif line.startswith("```"):
+            end = lines.index("```", i + 1)
+            code = html.escape("\n".join(lines[i + 1:end]), quote=False)
+            out.append(f"<pre>{code}</pre>")
+            i = end + 1
+        elif re.match(r"---+$", line):
+            out.append("<hr>")
+            i += 1
+        elif line.startswith("#"):
+            marks, title = line.split(" ", 1)
+            m = re.match(r"(?:Appendix )?((?:\d+|[A-C])(?:\.\d+)*)\b", title)
+            ident = f' id="s{m[1]}"' if m else ""
+            # A heading is never a link, even if it names an appendix.
+            text = re.sub(r"</?a\b[^>]*>", "", inline(title))
+            out.append(f"<h{len(marks)}{ident}>{text}</h{len(marks)}>")
+            i += 1
+        elif line.startswith("|"):
+            end = i
+            while end < len(lines) and lines[end].startswith("|"):
+                end += 1
+            out.append(table(lines[i:end]))
+            i = end
+        elif ITEM.match(line):
+            tag = "ul" if line[0] in "-*" else "ol"
+            items = []
+            while i < len(lines) and ITEM.match(lines[i]):
+                width = ITEM.match(lines[i]).end()
+                item = [lines[i][width:]]
+                i += 1
+                while i < len(lines) and (not lines[i].strip() or indent_of(lines[i]) >= width):
+                    item.append(lines[i][width:])
+                    i += 1
+                while not item[-1].strip():
+                    item.pop()
+                items.append(item)
+            loose = any("" in item for item in items)
+            out.append(f"<{tag}>\n" + "\n".join(
+                f"<li{'' if loose else anchor(item[0])}>{blocks(item, not loose)}</li>"
+                for item in items) + f"\n</{tag}>")
+        else:
+            end = i + 1
+            while end < len(lines) and lines[end].strip() and not starts_block(lines[end]):
+                end += 1
+            text = "\n".join(lines[i:end])
+            out.append(inline(text) if tight else f"<p{anchor(text)}>{inline(text)}</p>")
+            i = end
+    return "\n".join(out)
+
+
+# --- Pages -------------------------------------------------------------------
+
+def spec_page():
+    body = blocks((ROOT / "chatom.md").read_text(encoding="utf-8").splitlines())
+    ids = re.findall(r'id="([^"]+)"', body)
+    missing = {r for r in re.findall(r'href="#([^"]+)"', body) if r not in ids}
+    repeated = {i for i in ids if ids.count(i) > 1}
+    if missing or repeated:
+        sys.exit(f"build-site: problem sections in chatom.md: missing {sorted(missing)}, "
+                 f"repeated {sorted(repeated)}")
+    toc = "\n".join(f'<li><a href="#{i}">{t}</a></li>'
+                    for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
+    contents = f"<details>\n<summary>Contents</summary>\n<ul>\n{toc}\n</ul>\n</details>"
+    return body.replace("</h1>", "</h1>\n" + contents, 1)
+
+
+def dictionary_page():
+    # bin/lookup already knows how to read the dictionary, so reuse its code.
+    sys.dont_write_bytecode = True
+    loader = importlib.machinery.SourceFileLoader("lookup", str(LOOKUP))
+    lookup = importlib.util.module_from_spec(importlib.util.spec_from_loader("lookup", loader))
+    loader.exec_module(lookup)
+    words = sorted(lookup.Dictionary(lookup.DB_PATH).words.values(), key=lambda w: w["word"])
+    rows = []
+    for w in words:
+        kind = lookup.SUBCLASS_LABELS.get(w["subclass"], w["class"])
+        if w["transitivity"]:
+            kind += f", {w['transitivity']}"
+        kind = html.escape(kind)
+        if w["spec_section"]:
+            kind += " " + inline(w["spec_section"], "spec.html")
+        meaning = html.escape(w["gloss"], quote=False) + "".join(
+            f"<p>{inline(w[k], 'spec.html')}</p>" for k in ("definition", "notes") if w[k])
+        rows.append(f'<tr id="{w["word"]}"><td lang="art-x-chatom">{w["word"]}</td>'
+                    f'<td class="class">{kind}</td><td>{meaning}</td></tr>')
+    return f"""<h1>Dictionary</h1>
+<p>All {len(words)} words of Chatom. Words built with a prefix, such as
+<code>diniam</code> (“eating”), are not listed, because their meaning always
+follows from the root (<a href="spec.html#s20.3">§20.3</a>).</p>
+<p class="search" hidden><label>Search in Chatom or English
+<input type="search" autocomplete="off" autocapitalize="none" spellcheck="false"></label></p>
+<p id="none" role="status" hidden>No words match.</p>
+<div class="table"><table>
+<thead><tr><th>Word</th><th>Class</th><th>Meaning</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody></table></div>
+<script>
+const box = document.querySelector(".search"), input = box.querySelector("input");
+const rows = [...document.querySelectorAll("tbody tr")];
+box.hidden = false;
+input.addEventListener("input", () => {{
+  const query = input.value.trim().toLowerCase();
+  for (const row of rows) row.hidden = !row.textContent.toLowerCase().includes(query);
+  document.getElementById("none").hidden = rows.some(row => !row.hidden);
+}});
+</script>"""
+
+
+def home_page():
+    source = (SITE / "home.html").read_text(encoding="utf-8")
+    body = re.sub(r"<!--.*?-->\s*", "", source, flags=re.S).strip()
+    text = re.sub(r"</?code>", "`", body)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    result = subprocess.run([sys.executable, str(LOOKUP), "--json"], input=text,
+                            capture_output=True, text=True, encoding="utf-8")
+    if result.returncode not in (0, 1) or not result.stdout:
+        sys.exit(f"build-site: bin/lookup failed: {result.stderr}")
+    bad = [w["word"] for w in json.loads(result.stdout)
+           if w["status"] in ("not_found", "invalid_derived")]
+    if bad:
+        sys.exit("build-site: not valid Chatom words in site/home.html: " + ", ".join(bad))
+    return body
+
+
+def render(page, name, title, content, lang="en"):
+    links = "\n".join(
+        f'<a href="{url}"{" aria-current=page" if url == name else ""}>{label}</a>'
+        for url, label in NAV)
+    values = {
+        "lang": lang, "page": page, "title": title, "content": content,
+        "style": (SITE / "style.css").read_text(encoding="utf-8").strip(),
+        # The homepage is written purely in Chatom, so it has no English links.
+        "nav": "" if page == "home" else f"<nav>\n{links}\n</nav>",
+    }
+    template = (SITE / "template.html").read_text(encoding="utf-8")
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], template)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Build the Chatom website from site/, chatom.md and dictionary.sqlite.")
+    parser.add_argument("--output", type=Path, default=ROOT / "build" / "chatom",
+                        help="folder to write the pages to (default: build/chatom)")
+    output = parser.parse_args().output.expanduser()
+    pages = {
+        "index.html": render("home", "index.html", "chatom", home_page(), "art-x-chatom"),
+        "dictionary.html": render("dictionary", "dictionary.html", "Chatom dictionary",
+                                  dictionary_page()),
+        "spec.html": render("spec", "spec.html", "Chatom specification", spec_page()),
+    }
+    output.mkdir(parents=True, exist_ok=True)
+    for name, text in pages.items():
+        (output / name).write_text(text, encoding="utf-8")
+        print(output / name)
+
+
+if __name__ == "__main__":
+    main()

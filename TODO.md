@@ -40,17 +40,18 @@
 - [x] Make the GitHub repo public, and set its description and topics.
 - [ ] Set the GitHub repo's website URL once the site is live.
 
-## Phase 4: Website (pure Chatom, GitHub Pages)
+## Phase 4: Website (three pages, at tomdalling.com/chatom/)
 
-- [ ] Decide where it lives: a page inside the tomdalling.com repo (e.g. `/chatom/`), or its own repo with a Pages site.
-- [ ] Decide what the page says: what Chatom is, who made it, why, and where the spec and dictionary are.
-- [ ] Write the text in Chatom.
+- [x] Decide where it lives. `bin/build-site` generates it here, and the built files are copied into `input/static/chatom/` in the tomdalling.com repo.
+- [x] Write the generator, with three pages: a homepage, the dictionary and the full spec.
+- [ ] Decide what the homepage says: what Chatom is, who made it, why, and where the spec and dictionary are.
+- [ ] Write the homepage text in Chatom, replacing the placeholder in `site/home.html`.
 - [ ] Add any missing words to the dictionary, with your approval for each one.
 - [ ] Check every sentence against the spec, including the grammar rules in Appendix C.
 - [ ] Translate the page back with `chatom-to-english` to confirm it says what you meant.
-- [ ] Build the page: HTML, styling, and links to the repo, spec, videos and blog.
-- [ ] Make sure the page has no English. Decide whether the `<title>` and meta description are Chatom too.
-- [ ] Publish to GitHub Pages and check the live URL.
+- [ ] Finish the styling, and add links to the videos and blog.
+- [ ] Make sure the homepage has no English, including its `<title>` and any meta description.
+- [ ] Publish it through the tomdalling.com repo and check the live URL.
 
 ## Phase 5: Videos (about 5)
 

@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fdfcf8; --fg: #22251f; --muted: #62685c; --line: #dcdccf;
+  --panel: #f3f2e8; --accent: #17683f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171a16; --fg: #e6e7df; --muted: #a0a698; --line: #363b33;
+    --panel: #20241f; --accent: #7fd0a0;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+}
+main, nav { max-width: 48rem; margin: 0 auto; padding: 0 1.25rem; }
+main { padding-bottom: 5rem; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding-top: 1.25rem; }
+a { color: var(--accent); text-underline-offset: .15em; }
+nav a { text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; }
+nav a[aria-current] { color: var(--fg); }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 2.25rem; }
+h2 { margin-top: 3rem; }
+h3 { margin-top: 2rem; }
+hr { display: none; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; }
+code { font-size: .9em; background: var(--panel); padding: .1em .3em; border-radius: 3px; }
+pre {
+  overflow-x: auto; padding: .8rem 1rem; font-size: .9rem; line-height: 1.5;
+  background: var(--panel); border-left: 3px solid var(--accent);
+}
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td {
+  text-align: left; vertical-align: top; padding: .45rem .9rem .45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+:target { scroll-margin-top: 1rem; background: var(--panel); }
+details { margin: 1.5rem 0; }
+summary { cursor: pointer; }
+details ul { list-style: none; padding-left: 1rem; }
+
+.dictionary td:first-child { font-weight: 600; }
+.dictionary td p { margin: .25rem 0 0; }
+.dictionary td p, .class { color: var(--muted); font-size: .9rem; }
+.search input {
+  width: 100%; padding: .6rem .75rem; font: inherit; color: inherit;
+  background: var(--panel); border: 1px solid var(--muted); border-radius: 4px;
+}
+
+.home main { padding-top: 16vh; font-size: 1.375rem; }
+.home h1 { font-size: clamp(3.5rem, 16vw, 7rem); margin: 0; letter-spacing: -.03em; color: var(--accent); }
