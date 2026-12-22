@@ -12,7 +12,7 @@
 - [x] Remove §22 and every reference to it, including the one in the introduction.
 - [x] Remove the "Status: draft" note, or replace it with "Version 1.0".
 - [x] Run the full post-edit checklist from `CLAUDE.md`: Appendix A, Appendix C, § references after renumbering, word shapes, example parses, and the two founding principles.
-- [ ] **Decide how to say "please".** §21.2 says politeness uses fixed phrases or a modal such as `shud`, but no phrase in §21.1 means "please". Either add one, or make §21.2 say plainly that there isn't one.
+- [x] **Decide how to say "please".** §21.2 says politeness uses fixed phrases or a modal such as `shud`, but no phrase in §21.1 means "please". Either add one, or make §21.2 say plainly that there isn't one.
 - [ ] Do a final read-through of the whole spec for consistency and tone.
 - [ ] Search the repo for any leftover "TODO", "draft", "not yet" or "open" wording.
 

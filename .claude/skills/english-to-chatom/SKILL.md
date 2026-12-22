@@ -96,6 +96,9 @@ can't express:
   vague, vocatives (§9.5.3), commas, adverbs;
 - anything the spec doesn't answer.
 
+Politeness is not a gap: translate "please" with `mi beg iu fi ia.` before the
+request or `mi beg iu fi dea.` after it (§21.1.3).
+
 Offer workarounds that use only specified grammar. Never propose a new
 function word, and never guess at a gap in the spec. If a gap needs a new function
 word or rule, say that it would be a change to `chatom.md` and that the user

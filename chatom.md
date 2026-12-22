@@ -1966,6 +1966,8 @@ phrases. They follow every rule of the grammar.
 | `wa tinh am guan?` | What thing is going? | how are you? |
 | `iu bi ripa.` | You are good. | thank you |
 | `dei bi likil tinh.` | It is a small thing. | you're welcome (the reply to thanks) |
+| `mi beg iu fi ia.` | I ask you for this. | please (before a request) |
+| `mi beg iu fi dea.` | I ask you for that. | please (after a request) |
 | `mi airi bin guan.` | My peace went away. | sorry (as an apology) |
 | `oi.` | Pay attention. | excuse me (to get someone's attention) |
 | `seliep tek airi.` | Sleep, take peace. | good night |
@@ -1977,9 +1979,23 @@ one person, as in any other sentence: `iu dem bi ripa.` thanks several people.
 **21.1.2** This list is open. Speakers may use other sentences as fixed phrases.
 Such phrases are not recorded in this specification or in the dictionary.
 
-**21.2** Chatom has no special words for politeness ("please"), emphasis or
-topic. Politeness is expressed through fixed phrases and through the choice of
-modal (for example `shud` instead of a bare command).
+**21.1.3** The phrases for "please" are separate sentences from the request
+itself, which is usually a command (§16). `ia` points forward to the request,
+and `dea` points back to it (§8.9).
+
+```
+mi  beg  iu   fi   ia.   tek   wata   gib   mi.
+I   ask  you  for  PROX  take  water  give  me
+```
+"Please give me a water."
+
+```
+no   niam  fish.  mi  beg  iu   fi   dea.
+NEG  eat   fish   I   ask  you  for  DIST
+```
+"Don't eat the fish, please."
+
+**21.2** Chatom has no special words for emphasis or topic.
 
 ---
 
@@ -2079,6 +2095,7 @@ fit the examples.
 | `chug` | verb | drink | ambitransitive |
 | `chat` | verb | say, talk | ambitransitive |
 | `oi` | verb | pay attention | ambitransitive |
+| `beg` | verb | ask, request | ambitransitive |
 | `chatom` | noun | Chatom (the language) | — |
 | `big` | adjective | big | — |
 | `likil` | adjective | small | — |
