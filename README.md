@@ -72,6 +72,3 @@ Copyright © 2026 Tom Dalling.
   README. You may share and adapt them, even commercially, if you give credit.
 - The code in `bin/`, `CLAUDE.md` and the three skills listed above are licensed
   under the [MIT License](LICENSE-MIT.txt).
-- The `grilling` skill in `.claude/skills/` is by Matt Pocock, from
-  [mattpocock/skills](https://github.com/mattpocock/skills), and keeps its own
-  [MIT License](.claude/skills/grilling/LICENSE).
