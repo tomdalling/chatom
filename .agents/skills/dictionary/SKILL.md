@@ -8,7 +8,7 @@ description: Look up, add, change or remove Chatom words in dictionary.sqlite. U
 `dictionary.sqlite` (repo root) is the Chatom dictionary referred to in `chatom.md`
 §6.1. It holds **every** Chatom word, both the words defined by the spec and the
 open-class words that the spec leaves to the dictionary. `chatom.md` still wins
-any conflict (CLAUDE.md rule 2).
+any conflict (AGENTS.md rule 2).
 
 ## Rules
 

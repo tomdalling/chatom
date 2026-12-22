@@ -58,7 +58,7 @@ Never offer to add it.
 ### 2. Check the grammar
 
 Check every sentence by hand against Appendix C, using the **checklist at the
-end of `.claude/skills/english-to-chatom/SKILL.md`** (read that file). Point 10
+end of `.agents/skills/english-to-chatom/SKILL.md`** (read that file). Point 11
 there allows placeholders and new words; here, treat an unknown word as a
 `⟨word⟩` of whatever class its position requires.
 

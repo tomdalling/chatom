@@ -18,11 +18,14 @@ here unchanged.
 
 ## How to ask
 
-Ask every choice with the `AskUserQuestion` tool:
+Ask every choice with your tool for asking the user questions, if you have one
+(such as `AskUserQuestion` in Claude Code). Otherwise ask in chat, with numbered
+options, and wait for the answer.
 
-- At most 4 options per question and 4 questions per call. If there are more,
-  use several calls.
-- Put each candidate's three-line example (§1.2) in the option's `preview`.
+- At most 4 options per question and 4 questions at a time. If there are more,
+  ask in several rounds.
+- Show each candidate's three-line example (§1.2) in the option's preview, or in
+  chat before the question if the tool has no previews.
 - Put your recommendation first, with "(Recommended)" at the end of its label.
 - The user may answer "Other" with free text. Treat it as described in each
   step below.
@@ -75,7 +78,7 @@ for confirmation.
 
 For each option:
 
-- the preview shows the three-line format, with missing words as
+- the example shows the three-line format, with missing words as
   placeholders: `⟨cheese⟩` in the Chatom line, `cheese` in the gloss;
 - the description is one line on how its meaning differs from the English or
   from the other options.
@@ -102,7 +105,7 @@ request or `mi beg iu fi dea.` after it (§21.1.3).
 Offer workarounds that use only specified grammar. Never propose a new
 function word, and never guess at a gap in the spec. If a gap needs a new function
 word or rule, say that it would be a change to `chatom.md` and that the user
-decides it (CLAUDE.md rule 3).
+decides it (AGENTS.md rule 3).
 
 ### 5. Fill missing words
 

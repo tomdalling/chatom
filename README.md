@@ -64,11 +64,12 @@ dictionary.
 ## Working with AI
 
 Chatom was developed with the help of [Claude Code](https://claude.com/claude-code).
-[`CLAUDE.md`](CLAUDE.md) loads the whole specification into every session and
+[`AGENTS.md`](AGENTS.md) tells any AI agent to read the whole specification, and
 sets the ground rules: the specification always wins, and the AI must never
 change the language or fill a gap in it without asking.
 
-The skills in `.claude/skills/` cover the common tasks:
+The [Agent Skills](https://agentskills.io) in `.agents/skills/` cover the common
+tasks. `.claude/skills/` has symlinks to them, for Claude Code.
 
 - `dictionary` looks up, proposes and changes words.
 - `english-to-chatom` translates into Chatom, asking about each choice.
@@ -81,7 +82,7 @@ Copyright © 2026 Tom Dalling.
 - The language is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0.txt): the
   specification (`chatom.md`), the dictionary (`dictionary.sqlite`) and this
   README. You may share and adapt them, even commercially, if you give credit.
-- The code in `bin/` and `site/`, `CLAUDE.md` and the three skills listed above
+- The code in `bin/` and `site/`, `AGENTS.md` and the three skills listed above
   are licensed under the [MIT License](LICENSE-MIT.txt).
 - The fonts in `site/fonts/`, Literata and Noto Serif, keep their own
   [SIL Open Font License](site/fonts/OFL.txt).
