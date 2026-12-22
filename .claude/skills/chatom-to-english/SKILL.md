@@ -11,8 +11,8 @@ articles, no prepositions, no embedded clauses and genderless
 pronouns. Your job is to recover what the speaker most likely meant, to say
 it the way a native English speaker would, and to show your reasoning.
 
-`chatom.md` is the authority on the language. Never fill a gap the spec leaves
-open (anything marked **⚠ Not yet specified** or listed in §22).
+`chatom.md` is the authority on the language. Never guess at anything
+the spec leaves unanswered.
 
 **First, load the `dictionary` skill.** Use it for every word lookup. This
 skill is **read-only**: never write to the dictionary, and never offer to add
@@ -66,9 +66,10 @@ If a sentence breaks a rule, list each violation with its § reference, then
 still give a best-effort translation, clearly marked
 **(best effort: ungrammatical)**.
 
-If a sentence touches an open item (§22), such as how an adapted foreign name is
-pronounced, say that the spec leaves it unspecified. Translate only what the
-grammar does specify, and don't decide the open item.
+Copy foreign names (§20.6) into the English unchanged.
+
+If a sentence depends on something the spec doesn't answer, say so. Translate
+only what the grammar does specify, and don't fill the gap yourself.
 
 ### 3. Parse and gloss
 
@@ -130,7 +131,7 @@ Never guess a gender from a name.
 Give the result in chat, in this order:
 
 1. **Breakdown.** Each sentence in the three-line format (step 3), with any
-   grammar violations or open items (step 2) noted directly under it.
+   grammar violations or gaps in the spec (step 2) noted directly under it.
 2. **Translation.** The whole passage as fluent, idiomatic English, the way
    a native speaker would say it.
 3. **Inferences.** A short bulleted list of everything the English adds or
@@ -150,7 +151,7 @@ Give the result in chat, in this order:
 
 **Long passages.** For more than about 10 sentences, leave out the breakdown
 unless the user asks for it. Still give the translation, inferences and
-alternatives, and still list any grammar violations and open items, each with
+alternatives, and still list any grammar violations and gaps in the spec, each with
 the sentence it occurs in.
 
 **A single word.** Give its class and gloss (and definition or notes, if the

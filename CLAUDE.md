@@ -16,9 +16,8 @@ every session. Consider it at all times, for every change to this repository.
    spec to fit code.
 3. **The language changes only by explicit decision.** Edit the rules of the
    language in `chatom.md` only when the user explicitly asks for that change.
-4. **Never invent answers to open items.** Anything marked **⚠ Not yet
-   specified**, or listed in §22, is undecided. Do not guess. Flag it and ask
-   the user. Code must treat it as unsupported until it is decided.
+4. **Never invent answers to gaps.** If `chatom.md` does not answer a question
+   about the language, do not guess. Flag it and ask the user.
 
 ## Dictionary
 
@@ -31,8 +30,8 @@ without being asked (see the skill's "Committing" section).
 
 After any edit to the spec, check every item:
 
-1. **Appendix A** (words defined in the spec), **Appendix C** (grammar summary)
-   and **§22** (open items) still agree with the body text.
+1. **Appendix A** (words defined in the spec) and **Appendix C** (grammar
+   summary) still agree with the body text.
 2. Every `§` reference still points to the right section, especially after
    renumbering.
 3. Every new word (in examples or vocabulary) obeys the word-shape rules (§3)

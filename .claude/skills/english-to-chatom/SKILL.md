@@ -9,8 +9,7 @@ Translate the English text the user gives you (a word, a sentence or a
 paragraph) into Chatom, letting the user make every choice along the way.
 
 `chatom.md` is the authority on the language. Every candidate you show must
-conform to it. Never fill a gap the spec leaves open (anything marked
-**⚠ Not yet specified** or listed in §22).
+conform to it. Never guess at anything the spec leaves unanswered.
 
 **First, load the `dictionary` skill.** Use it for every lookup, every word
 proposal and every write. Its rules (approval, `bin/validate`, the coining
@@ -46,9 +45,10 @@ concepts have no Chatom word yet.
 Names come in two kinds (§20.6). A **native name** such as `chatom` is an
 ordinary lowercase dictionary noun: look it up like any other word. A **foreign
 name** (people, places, products...) contains an uppercase letter and is
-written verbatim, keeping its capitals; never look one up or add it. Offer an
-adapted spelling (`Sara` for Sarah) only if the user asks for one. Join a
-lowercase part of a foreign name with hyphens: `Leonardo-da-Vinci`.
+written verbatim, keeping its capitals, apart from the few spelling changes
+§20.6.5 allows (`Leonardo-da-Vinci`); never look one up or add it. Never respell
+one to suit Chatom sounds. If the user asks for a Chatom form of a name, that is
+a new native name: propose it like any other missing word (step 5).
 
 **Gender.** Chatom has no gender (§7.2). English "he", "she", "it" and
 singular "they" all become `dei` (plural "they" is `dei dem`), and the gender
@@ -94,10 +94,10 @@ can't express:
 
 - things the grammar lacks: articles (§6.2.3), the tense the English left
   vague, vocatives (§9.5.3), commas, adverbs;
-- open items from §22 (such as how an adapted foreign name is pronounced).
+- anything the spec doesn't answer.
 
 Offer workarounds that use only specified grammar. Never propose a new
-function word, and never guess at an open item. If a gap needs a new function
+function word, and never guess at a gap in the spec. If a gap needs a new function
 word or rule, say that it would be a change to `chatom.md` and that the user
 decides it (CLAUDE.md rule 3).
 

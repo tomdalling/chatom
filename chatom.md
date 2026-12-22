@@ -9,7 +9,7 @@ unambiguous. Its two founding principles are:
 2. **Phonetic spelling.** Each sound is written exactly one way, and each
    spelling is pronounced exactly one way. If you can read a word, you can say
    it; if you can hear a word, you can spell it. The only exceptions are
-   foreign names, which are marked by an uppercase letter and may keep the
+   foreign names, which are marked by an uppercase letter and keep the
    spelling and pronunciation of their source language (§20.6), and code
    spans, text between backticks that is not Chatom at all (§5.3).
 
@@ -17,9 +17,6 @@ This document is the complete specification of the grammar and of every
 function word. It is meant to be precise enough to build software from, while
 remaining readable for someone with only a passing interest in linguistics.
 Technical terms are explained when they first appear.
-
-> **Status: draft.** One small part of the language is not yet decided. It is
-> marked **⚠ Not yet specified** and listed in §22.
 
 ---
 
@@ -1905,12 +1902,17 @@ of name: **native names** and **foreign names**.
   word that contains an uppercase letter, anywhere in it, is a foreign name
   (unless it is a code span, §5.3), and every foreign name must contain at
   least one. Every foreign name is a noun.
-- **20.6.5** A foreign name may be written exactly as in its source language
-  (`Sarah`), or it may be **adapted**: respelled to suit Chatom sounds (`Sara`).
-  Either way, it keeps an uppercase letter, and it is exempt from the rules for
-  sounds, word shape, stress and the alphabet (§2–§4, §5.1.5). A foreign name
-  written as in its source language is pronounced as in that language.
-  > ⚠ **Not yet specified:** how an adapted foreign name is pronounced. See §22.
+- **20.6.5** A foreign name is spelled and pronounced as in its source language,
+  or pronounced as closely as the speaker can manage. The source language is the
+  one the speaker took the name from, so `Paris` may be said as in English or as
+  in French. The spelling may be changed only as far as §20.6.4, §20.6.6 and
+  §20.6.8 require (`Adidas` for "adidas"), and a name from a script with no
+  uppercase letters is written in its usual Latin spelling (`Tokyo`). A foreign
+  name is exempt from the rules for sounds, word shape, stress and the alphabet
+  (§2–§4, §5.1.5).
+
+  A name respelled to suit Chatom sounds is not a foreign name. It is a native
+  name, and follows §20.6.1–§20.6.3.
 - **20.6.6** A foreign name may contain any letter, digit or punctuation mark,
   except that it must not contain a quotation mark (`"`), a backtick
   (`` ` ``) or a comma (`,`), and it must not end in `.`, `?` or `!`. So a
@@ -1977,15 +1979,6 @@ Such phrases are not recorded in this specification or in the dictionary.
 **21.2** Chatom has no special words for politeness ("please"), emphasis or
 topic. Politeness is expressed through fixed phrases and through the choice of
 modal (for example `shud` instead of a bare command).
-
----
-
-## 22. Not yet specified
-
-This small part of the language is still open:
-
-- **Adapted foreign names.** How an adapted foreign name is pronounced
-  (§20.6).
 
 ---
 
