@@ -137,3 +137,4 @@ dd p { margin: 0; }
 .home p { font-size: 1.2rem; line-height: 1.6; }
 .home .welcome { font-size: 1.75rem; line-height: 1.3; }
 .home a { color: var(--chatom); }
+.home code { white-space: nowrap; }
