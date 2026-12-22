@@ -18,16 +18,16 @@
 
 ## Phase 2: Dictionary
 
-- [ ] Add any words the new rules need, such as ordinal or fraction words and fixed-phrase words.
-- [ ] Check that every example word in the spec is in the dictionary, or covered by Appendix B.
-- [ ] Settle whether `liv` ("live, reside") can also mean "be alive". Its dictionary note says this is "left open".
-- [ ] Fix the definition of `gib`: it translates `dei` as "him", but §1.3.1 calls for "them".
-- [ ] Run `bin/validate` and get it passing cleanly.
+- [x] Add any words the new rules need, such as ordinal or fraction words and fixed-phrase words.
+- [x] Check that every example word in the spec is in the dictionary, or covered by Appendix B.
+- [x] Settle whether `liv` ("live, reside") can also mean "be alive". Its dictionary note says this is "left open".
+- [x] Fix the definition of `gib`: it translates `dei` as "him", but §1.3.1 calls for "them".
+- [x] Run `bin/validate` and get it passing cleanly.
 
 ## Phase 3: Repo cleanup
 
-- [ ] Remove the mentions of a parser and tests from `CLAUDE.md` (rule 1) and anywhere else.
-- [ ] Make the skills agree on committing new words: `english-to-chatom` (step 6) says "Don't commit", but `dictionary` (rule 8) says to commit every approved change straight away.
+- [x] Remove the mentions of a parser and tests from `CLAUDE.md` (rule 1) and anywhere else.
+- [x] Make the skills agree on committing new words: `english-to-chatom` (step 6) says "Don't commit", but `dictionary` (rule 8) says to commit every approved change straight away.
 - [ ] Rewrite `README.md`. Drop "Ash v2" and add:
   - [ ] what Chatom is, in two or three sentences
   - [ ] status: "complete, v1.0, not maintained"
