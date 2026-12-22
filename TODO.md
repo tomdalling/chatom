@@ -38,7 +38,7 @@
 - [x] Delete the website scratchpad file.
 - [x] Decide whether `.claude/` stays in the public repo. It stays, because the translation skills in it are important.
 - [x] Make the GitHub repo public, and set its description and topics.
-- [ ] Set the GitHub repo's website URL once the site is live.
+- [x] Set the GitHub repo's website URL once the site is live.
 
 ## Phase 4: Website (three pages, at tomdalling.com/chatom/)
 
@@ -46,12 +46,12 @@
 - [x] Write the generator, with three pages: a homepage, the dictionary and the full spec.
 - [x] Decide what the homepage says: what Chatom is, who made it, why, and where the spec and dictionary are.
 - [x] Write the homepage text in Chatom, replacing the placeholder in `site/home.html`.
-- [ ] Add any missing words to the dictionary, with your approval for each one.
-- [ ] Check every sentence against the spec, including the grammar rules in Appendix C.
-- [ ] Translate the page back with `chatom-to-english` to confirm it says what you meant.
+- [x] Add any missing words to the dictionary, with your approval for each one.
+- [x] Check every sentence against the spec, including the grammar rules in Appendix C.
+- [x] Translate the page back with `chatom-to-english` to confirm it says what you meant.
 - [ ] Finish the styling, and add links to the videos and blog.
 - [x] Show the homepage in Chatom by default, with a switch to English.
-- [ ] Publish it through the tomdalling.com repo and check the live URL.
+- [x] Publish it through the tomdalling.com repo and check the live URL.
 
 ## Phase 5: Videos (about 5)
 
