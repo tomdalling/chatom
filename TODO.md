@@ -12,6 +12,7 @@
 - [x] Remove §22 and every reference to it, including the one in the introduction.
 - [x] Remove the "Status: draft" note, or replace it with "Version 1.0".
 - [x] Run the full post-edit checklist from `CLAUDE.md`: Appendix A, Appendix C, § references after renumbering, word shapes, example parses, and the two founding principles.
+- [ ] **Decide how to say "please".** §21.2 says politeness uses fixed phrases or a modal such as `shud`, but no phrase in §21.1 means "please". Either add one, or make §21.2 say plainly that there isn't one.
 - [ ] Do a final read-through of the whole spec for consistency and tone.
 - [ ] Search the repo for any leftover "TODO", "draft", "not yet" or "open" wording.
 
@@ -19,11 +20,14 @@
 
 - [ ] Add any words the new rules need, such as ordinal or fraction words and fixed-phrase words.
 - [ ] Check that every example word in the spec is in the dictionary, or covered by Appendix B.
+- [ ] Settle whether `liv` ("live, reside") can also mean "be alive". Its dictionary note says this is "left open".
+- [ ] Fix the definition of `gib`: it translates `dei` as "him", but §1.3.1 calls for "them".
 - [ ] Run `bin/validate` and get it passing cleanly.
 
 ## Phase 3: Repo cleanup
 
 - [ ] Remove the mentions of a parser and tests from `CLAUDE.md` (rule 1) and anywhere else.
+- [ ] Make the skills agree on committing new words: `english-to-chatom` (step 6) says "Don't commit", but `dictionary` (rule 8) says to commit every approved change straight away.
 - [ ] Rewrite `README.md`. Drop "Ash v2" and add:
   - [ ] what Chatom is, in two or three sentences
   - [ ] status: "complete, v1.0, not maintained"
