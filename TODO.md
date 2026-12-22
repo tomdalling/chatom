@@ -37,7 +37,8 @@
 - [x] Add a licence, for the spec, the dictionary and the code.
 - [ ] Decide what to do with your website scratchpad file: delete it, or move it out of the repo once the site is built.
 - [x] Decide whether `.claude/` stays in the public repo. It stays, because the translation skills in it are important.
-- [ ] Make the GitHub repo public, and set its description, topics and website URL.
+- [x] Make the GitHub repo public, and set its description and topics.
+- [ ] Set the GitHub repo's website URL once the site is live.
 
 ## Phase 4: Website (pure Chatom, GitHub Pages)
 
