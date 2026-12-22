@@ -29,12 +29,12 @@
 - [x] Remove the mentions of a parser and tests from `CLAUDE.md` (rule 1) and anywhere else.
 - [x] Make the skills agree on committing new words: `english-to-chatom` (step 6) says "Don't commit", but `dictionary` (rule 8) says to commit every approved change straight away.
 - [ ] Rewrite `README.md`. Drop "Ash v2" and add:
-  - [ ] what Chatom is, in two or three sentences
-  - [ ] status: "complete, v1.0, not maintained"
-  - [ ] how to use `bin/setup`, `bin/lookup` and `bin/validate`
-  - [ ] a note on the AI-assisted workflow (`CLAUDE.md`, skills)
+  - [x] what Chatom is, in two or three sentences
+  - [x] status: "complete, v1.0, not maintained"
+  - [x] how to use `bin/setup`, `bin/lookup` and `bin/validate`
+  - [x] a note on the AI-assisted workflow (`CLAUDE.md`, skills)
   - [ ] links to the website, videos and blog post (fill these in later)
-- [ ] Add a licence, for the spec, the dictionary and the code.
+- [x] Add a licence, for the spec, the dictionary and the code.
 - [ ] Decide what to do with your website scratchpad file: delete it, or move it out of the repo once the site is built.
 - [ ] Decide whether `.claude/` stays in the public repo. I'd keep it.
 - [ ] Make the GitHub repo public, and set its description, topics and website URL.
