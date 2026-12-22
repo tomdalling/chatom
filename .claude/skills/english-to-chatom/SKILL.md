@@ -94,7 +94,7 @@ can't express:
 
 - things the grammar lacks: articles (§6.2.3), the tense the English left
   vague, vocatives (§9.5.3), commas, adverbs;
-- open items from §22 (such as decimals).
+- open items from §22 (such as how an adapted foreign name is pronounced).
 
 Offer workarounds that use only specified grammar. Never propose a new
 function word, and never guess at an open item. If a gap needs a new function

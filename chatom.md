@@ -312,7 +312,11 @@ marks never appear inside a sentence, and they never change the grammar.
 
 **5.2.5 Digits.** Numbers may be written with the digits `0`–`9` instead of
 number words. Each digit stands for its digit word (§19): `23` is read
-`tu tiri`.
+`tu tiri`. In a decimal (§19.6), a `.` with a digit directly on both sides
+stands for `poin`: `2.5` is read `tu poin faiv`. A decimal must be written
+entirely in digits or entirely in words, so `2 poin 5` is ungrammatical. The
+`.` in a decimal can never be mistaken for the end of a sentence, because a
+number is always followed by a head (§8.2), so no sentence ends in a digit.
 
 ### 5.3 Code spans
 
@@ -375,8 +379,8 @@ listed in a separate dictionary, not in this specification.
 
 **6.1.2** The **closed class** of function words is fixed. Every function word
 is defined in this specification. Function words include pronouns, grammatical
-markers, modals, linking words, quantifiers, digit words, ordinal markers and
-prefixes.
+markers, modals, linking words, quantifiers, digit words, the decimal point,
+ordinal markers and prefixes.
 
 **6.1.3** This specification also defines a small, fixed set of **general
 nouns** (§15.2) and **core verbs** (§9.3). They are ordinary nouns and verbs,
@@ -610,7 +614,8 @@ and any ordinal (§19.4) take a singular head, which never takes `dem`:
 dog", never `wan dag dem`, `eri dag dem` or `namaba tu dag dem`.
 `eri dag` means each single dog, taken one at a time, so its head still means
 exactly one. A longer number that begins with `wan`, such as `wan ziro` (10),
-is plural as usual.
+is plural as usual. As an exception to §8.5.2, so is every decimal (§19.6),
+even one equal to one: `wan poin ziro bared dem` "1.0 (loaves of) bread".
 
 ### 8.6 Demonstratives: `ia` and `dea`
 
@@ -1618,16 +1623,17 @@ sentence keeps the speaker's own words.
 | 3 | `tiri` | | 8 | `eit` |
 | 4 | `foa` | | 9 | `nain` |
 
-**19.1.2** A number is a sequence of digit words, read exactly as it is written
-in digits. There are no words for "ten", "hundred" or other powers.
+**19.1.2** A **whole number** is a sequence of digit words, read exactly as it
+is written in digits. There are no words for "ten", "hundred" or other powers.
+A **number** is either a whole number or a decimal (§19.6).
 
 ```
 tu  tiri           = 23
 wan  ziro  ziro    = 100
 ```
 
-**19.1.3** A number must not begin with `ziro`, except the number zero itself,
-which is `ziro` on its own.
+**19.1.3** A whole number must not begin with `ziro`, except the number zero
+itself, which is `ziro` on its own.
 
 **19.1.4** Number words are function words. In a noun phrase they fill the
 number slot, after any determiner and before the adjectives (§8.2).
@@ -1679,10 +1685,11 @@ all  PST  eat   fish  PL
 
 ### 19.4 Ordinals
 
-**19.4.1** An **ordinal** is the word `namaba` followed by a number. It says
-which position something has in an order: "first", "second", "23rd". `namaba`
-must always be followed by a number, which may be written with digits (§5.2.5):
-`namaba 2 dag` is read `namaba tu dag`.
+**19.4.1** An **ordinal** is the word `namaba` followed by a whole number
+(§19.1.2). It says which position something has in an order: "first", "second",
+"23rd". `namaba` must always be followed by a whole number, never a decimal.
+The number may be written with digits (§5.2.5): `namaba 2 dag` is read
+`namaba tu dag`.
 
 ```
 mi  bin  niam  namaba  tu   fish.
@@ -1764,7 +1771,38 @@ I   eat   five  half  PL   MEAS  bread
 ```
 "I eat two and a half (loaves of) bread." (literally "five halves of a bread")
 
-> ⚠ **Not yet specified:** decimals. See §22.
+### 19.6 Decimals
+
+**19.6.1** A **decimal** is a whole number (§19.1.2), followed by the word
+`poin` ("point"), followed by one or more digit words. The digits after `poin`
+are read one by one.
+
+```
+mi  niam  tu   poin   faiv  bared  dem.
+I   eat   two  point  five  bread  PL
+```
+"I eat 2.5 (loaves of) bread."
+
+```
+tiri   poin   wan  foa   kop  dem  a     wata
+three  point  one  four  cup  PL   MEAS  water
+```
+"3.14 cups of water"
+
+**19.6.2** `poin` must have at least one digit word on each side. So 0.5 is
+`ziro poin faiv`, and both `poin faiv` and `faiv poin` are ungrammatical.
+
+```
+ziro  poin   faiv  bared  dem
+zero  point  five  bread  PL
+```
+"0.5 (loaves of) bread"
+
+**19.6.3** The digits after `poin` may end in `ziro`: both `tu poin faiv` (2.5)
+and `tu poin faiv ziro` (2.50) are allowed.
+
+**19.6.4** A decimal fills the number slot, like any other number (§19.1.4).
+Its head always takes `dem` (§8.5.3).
 
 ---
 
@@ -1935,8 +1973,6 @@ modal (for example `shud` instead of a bare command).
 
 These small parts of the language are still open:
 
-- **Decimals** (§19). A noun counted with a decimal takes `dem` (§8.5.2). Only
-  how they are formed is open.
 - **More fixed phrases.** Whether more fixed phrases are listed (§21).
 - **Adapted foreign names.** How an adapted foreign name is pronounced
   (§20.6).
@@ -1974,6 +2010,7 @@ verbs, which are ordinary nouns and verbs (§6.1.3).
 | `an` `bot` `ou` `so` `kaz` `if` `wen` | linking words: and, but, or, so, because, if, when | §17 |
 | `al` `som` `nof` `fiu` `eri` `notin` | quantifiers: all, some, many, few, every, none | §19.3 |
 | `ziro` `wan` `tu` `tiri` `foa` `faiv` `sikis` `sefen` `eit` `nain` | digits 0–9 | §19.1 |
+| `poin` | decimal point | §19.6 |
 | `namaba` | ordinal marker | §19.4 |
 | `di-` `me-` `lai-` (`diz-` `mez-` `laiz-` before a vowel) | prefixes: make a noun, verb, adjective | §20 |
 
@@ -2084,8 +2121,9 @@ nominal       = count? adjective* describer* head "dem"?
 head          = noun | pronoun
 describer     = noun
 count         = number | ordinal | quantifier
-number        = digit+
-ordinal       = "namaba" number
+number        = whole-number ( "poin" digit+ )?
+whole-number  = digit+
+ordinal       = "namaba" whole-number
 demonstrative = "ia" | "dea"
 
 pronoun       = "mi" | "iu" | "dei" | "sef"
@@ -2105,8 +2143,8 @@ digit         = "ziro" | "wan" | "tu" | "tiri" | "foa"
   that each contain an uppercase letter, treated as a single word (§20.6).
 - A `noun` may also be a code span, treated as a single word whose contents
   are not Chatom (§5.3). Adjacent code spans are separate nouns.
-- A `number` may also be written with the digits `0`–`9` (§5.2.5): `23` is
-  `"tu" "tiri"`.
+- A `number` or `whole-number` may also be written with the digits `0`–`9`
+  (§5.2.5): `23` is `"tu" "tiri"`, and `2.5` is `"tu" "poin" "faiv"`.
 - Quotation marks enclose whole sentences and are ignored by these rules
   (§5.2.4).
 - Repeating an adjective (§8.4.3) is covered by `adjective*` and `adjective+`.
@@ -2141,7 +2179,8 @@ digit         = "ziro" | "wan" | "tu" | "tiri" | "foa"
   - the phrase before a `link` does not have a pronoun as its head (§8.8.9);
   - the phrase before an `"a"` is not a `standalone`, and the `nominal` after
     an `"a"` has no `count` (§8.12.6, §8.12.7);
-  - a number begins with `"ziro"` only if it is `"ziro"` alone (§19.1.3);
+  - a `whole-number` begins with `"ziro"` only if it is `"ziro"` alone
+    (§19.1.3);
   - a sentence containing a command does not contain `"wa"` (§15.4);
   - a sentence containing `"wa"` does not end in the question marker `"no"`
     (§15.2.6);

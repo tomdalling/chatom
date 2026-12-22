@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SPEC_PATH = ROOT / "chatom.md"
 DB_PATH = ROOT / "dictionary.sqlite"
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 # --- Word shape (§3, §5.1) --------------------------------------------------
 
@@ -44,6 +44,7 @@ FUNCTION_SUBCLASSES = {
     "linker": "an bot ou so kaz if wen",
     "quantifier": "al som nof fiu eri notin",
     "digit": "ziro wan tu tiri foa faiv sikis sefen eit nain",
+    "decimal": "poin",
     "ordinal": "namaba",
 }
 SUBCLASS_OF = {w: sub for sub, ws in FUNCTION_SUBCLASSES.items() for w in ws.split()}

@@ -75,6 +75,7 @@ SUBCLASS_LABELS = {
     "linker": "linking word",
     "quantifier": "quantifier",
     "digit": "digit word",
+    "decimal": "decimal point",
     "ordinal": "ordinal marker",
     "general": "general noun",
     "core": "core verb",
@@ -284,8 +285,8 @@ def tokens(text):
                 yield from flush()
             continue
         yield from flush()
-        if word.isdigit():
-            continue  # digits are skipped (§5.2.5)
+        if re.fullmatch(r"[0-9]+(\.[0-9]+)?", word):
+            continue  # numbers written as digits are skipped (§5.2.5)
         yield ("word", word.lower())
     yield from flush()
 
