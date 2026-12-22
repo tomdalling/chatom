@@ -63,6 +63,7 @@ RED, CYAN = "31", "36"
 SUBCLASS_LABELS = {
     "pronoun": "pronoun",
     "plural": "plural marker",
+    "measure": "measure link",
     "demonstrative": "demonstrative",
     "question": "question word",
     "tense": "tense marker",
@@ -74,6 +75,7 @@ SUBCLASS_LABELS = {
     "linker": "linking word",
     "quantifier": "quantifier",
     "digit": "digit word",
+    "ordinal": "ordinal marker",
     "general": "general noun",
     "core": "core verb",
 }

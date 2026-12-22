@@ -53,6 +53,7 @@ I   eat   fish  PL
 | `PROX` | near demonstrative, "this" (`ia`) |
 | `DIST` | far demonstrative, "that" (`dea`) |
 | `Q` | yes/no question marker (sentence-final `no`) |
+| `ORD` | ordinal marker (`namaba`) |
 | `N-` `V-` `A-` | noun-, verb- and adjective-making prefixes (`di-`, `me-`, `lai-`) |
 
 All other words are glossed with their English meaning. A pronoun used as a
@@ -374,7 +375,8 @@ listed in a separate dictionary, not in this specification.
 
 **6.1.2** The **closed class** of function words is fixed. Every function word
 is defined in this specification. Function words include pronouns, grammatical
-markers, modals, linking words, quantifiers, digit words and prefixes.
+markers, modals, linking words, quantifiers, digit words, ordinal markers and
+prefixes.
 
 **6.1.3** This specification also defines a small, fixed set of **general
 nouns** (§15.2) and **core verbs** (§9.3). They are ordinary nouns and verbs,
@@ -516,7 +518,7 @@ head is optional.
 | # | Part | Example |
 |---|---|---|
 | 1 | Determiner: a demonstrative (`ia` / `dea`), the question word `wa`, a possessive pronoun, **or** a possessor + linking pronoun (§8.8) | `dea` that |
-| 2 | Number **or** quantifier | `tu` two |
+| 2 | Number, ordinal **or** quantifier | `tu` two |
 | 3 | Adjectives | `likil` small |
 | 4 | Describing nouns | `bad` bird |
 | 5 | Head noun | `eg` egg |
@@ -602,9 +604,10 @@ dog  PL           two  dog  PL           zero  dog  PL
 ```
 "dogs" / "two dogs" / "zero dogs"
 
-**8.5.3** The number one (`wan` on its own) and the quantifier `eri`
-("every") take a singular head, which never takes `dem` (§19.3): `wan dag`
-"one dog" and `eri dag` "every dog", never `wan dag dem` or `eri dag dem`.
+**8.5.3** The number one (`wan` on its own), the quantifier `eri` ("every")
+and any ordinal (§19.4) take a singular head, which never takes `dem`:
+`wan dag` "one dog", `eri dag` "every dog" and `namaba tu dag` "the second
+dog", never `wan dag dem`, `eri dag dem` or `namaba tu dag dem`.
 `eri dag` means each single dog, taken one at a time, so its head still means
 exactly one. A longer number that begins with `wan`, such as `wan ziro` (10),
 is plural as usual.
@@ -783,9 +786,9 @@ you  PST  eat   fish    I   know  DIST
 **8.10.1** A pronoun head (§7.8) may take only a number or quantifier,
 adjectives and `dem` (parts 2, 3 and 6 in §8.2). It must not take a
 determiner, so no demonstrative, no `wa` and no possessor may come before it,
-and it must not take describing nouns. `ia mi`, `wa dei dem` and `mi dei` are
-ungrammatical. To ask "which of them?", ask about a general noun instead, such
-as `wa pasin` ("which person?").
+and it must not take an ordinal (§19.4) or describing nouns. `ia mi`,
+`wa dei dem`, `mi dei` and `namaba tu mi` are ungrammatical. To ask "which of
+them?", ask about a general noun instead, such as `wa pasin` ("which person?").
 
 ```
 tu   mi  dem        al   dei   dem        tiad   mi
@@ -914,11 +917,11 @@ PROX  big  cup  MEAS  water
 "this big cup of water": `ia` and `big` belong to the cup.
 
 **8.12.7 The kind.** The kind says *what* is measured, not how many. It must
-not take a determiner, a possessor, a number or a quantifier. A bare kind means
-the substance in general, and a kind with `dem` means separate items:
-`kop a wata` "a cup of water", `kop a eg dem` "a cup of eggs". The unit carries
-the count, as in `tiri kop dem a wata` "three cups of water", so the kind's
-`dem` never shows an amount.
+not take a determiner, a possessor, a number, an ordinal or a quantifier. A
+bare kind means the substance in general, and a kind with `dem` means separate
+items: `kop a wata` "a cup of water", `kop a eg dem` "a cup of eggs". The unit
+carries the count, as in `tiri kop dem a wata` "three cups of water", so the
+kind's `dem` never shows an amount.
 
 **8.12.8 Chains.** Links nest to the left, as in possession chains (§8.8.7).
 Each `dei` or `a` applies to everything before it.
@@ -972,10 +975,10 @@ I   eat              I   eat   fish             dog  sleeps
 
 **9.2.3** Finding a verb's object never depends on its transitivity. A verb is
 followed by an object only if the next word can begin a noun phrase (a noun, a
-pronoun, an adjective, a number, a quantifier, `ia`, `dea` or `wa`). If the
-next word is a verb, a linking word, the question marker or the end of the
-sentence, the verb has no object. So the structure of a sentence is always
-found the same way, whatever its verbs are.
+pronoun, an adjective, a number, an ordinal, a quantifier, `ia`, `dea` or
+`wa`). If the next word is a verb, a linking word, the question marker or the
+end of the sentence, the verb has no object. So the structure of a sentence is
+always found the same way, whatever its verbs are.
 
 **9.2.4** Transitivity only decides whether that structure is grammatical. A
 sentence in which a transitive verb has no object, or an intransitive verb has
@@ -1658,7 +1661,8 @@ many  fish  PL         every  dog
 ```
 "many fish" / "every dog"
 
-**19.3.2** A noun phrase may contain a number **or** a quantifier, but not both.
+**19.3.2** A noun phrase may contain at most one of a number, an ordinal
+(§19.4) and a quantifier.
 
 **19.3.3** `notin` ("none") is a different word from `no` (negation).
 `notin dag dem` means "no dog" or "no dogs".
@@ -1671,8 +1675,41 @@ all  PST  eat   fish  PL
 ```
 "Everyone ate fish."
 
-> ⚠ **Not yet specified:** ordinal numbers ("first", "second"), fractions and
-> decimals. See §22.
+### 19.4 Ordinals
+
+**19.4.1** An **ordinal** is the word `namaba` followed by a number. It says
+which position something has in an order: "first", "second", "23rd". `namaba`
+must always be followed by a number, which may be written with digits (§5.2.5):
+`namaba 2 dag` is read `namaba tu dag`.
+
+```
+mi  bin  niam  namaba  tu   fish.
+I   PST  eat   ORD     two  fish
+```
+"I ate the second fish."
+
+**19.4.2** An ordinal fills the number slot, after any determiner and before
+the adjectives (§8.2). Its head is always singular (§8.5.3).
+
+```
+ia    namaba  tu   tiri   likil  kiat
+PROX  ORD     two  three  small  cat
+```
+"this 23rd small cat"
+
+**19.4.3** All the digit words after `namaba` form one number (§19.1.2), so
+`namaba wan tu dag` is always "the 12th dog", never "the first two dogs".
+
+**19.4.4** An ordinal is not an adjective, and it never stands alone as a noun
+phrase (§8.9). It always needs a head noun, even after `bi`:
+
+```
+dag  bi   namaba  tu   dag.
+dog  COP  ORD     two  dog
+```
+"The dog is the second dog." `dag bi namaba tu.` is ungrammatical.
+
+> ⚠ **Not yet specified:** fractions and decimals. See §22.
 
 ---
 
@@ -1843,7 +1880,7 @@ modal (for example `shud` instead of a bare command).
 
 These small parts of the language are still open:
 
-- **Ordinals, fractions and decimals** (§19). A noun counted with a fraction
+- **Fractions and decimals** (§19). A noun counted with a fraction
   or decimal takes `dem` (§8.5.2). Only how they are formed is open.
 - **More fixed phrases.** Whether more fixed phrases are listed (§21).
 - **Adapted foreign names.** How an adapted foreign name is pronounced
@@ -1882,6 +1919,7 @@ verbs, which are ordinary nouns and verbs (§6.1.3).
 | `an` `bot` `ou` `so` `kaz` `if` `wen` | linking words: and, but, or, so, because, if, when | §17 |
 | `al` `som` `nof` `fiu` `eri` `notin` | quantifiers: all, some, many, few, every, none | §19.3 |
 | `ziro` `wan` `tu` `tiri` `foa` `faiv` `sikis` `sefen` `eit` `nain` | digits 0–9 | §19.1 |
+| `namaba` | ordinal marker | §19.4 |
 | `di-` `me-` `lai-` (`diz-` `mez-` `laiz-` before a vowel) | prefixes: make a noun, verb, adjective | §20 |
 
 ### A.2 General nouns
@@ -1987,8 +2025,9 @@ nominal       = count? adjective* describer* head "dem"?
 
 head          = noun | pronoun
 describer     = noun
-count         = number | quantifier
+count         = number | ordinal | quantifier
 number        = digit+
+ordinal       = "namaba" number
 demonstrative = "ia" | "dea"
 
 pronoun       = "mi" | "iu" | "dei" | "sef"
@@ -2030,10 +2069,11 @@ digit         = "ziro" | "wan" | "tu" | "tiri" | "foa"
 - After `"bi"`, adjectives are a predicate (`adjective+`) only when no noun or
   pronoun follows them; otherwise they begin a noun phrase (§12.2.3).
 - Constraints not shown by the rules above:
-  - a `nominal` whose `count` is `"wan"` alone or `"eri"` has no `"dem"`
-    (§8.5.3);
+  - a `nominal` whose `count` is `"wan"` alone, `"eri"` or an `ordinal` has no
+    `"dem"` (§8.5.3);
   - a `nominal` with any other `count` has `"dem"`, whether its head is a
     noun or a pronoun (§8.5.2, §8.10.2, §19.3);
+  - a `nominal` whose `count` is an `ordinal` has a noun as its head (§8.10.1);
   - `"sef"` never has a `count`, and `"sef" "dem"` appears only in a command
     or a clause with a plural subject (§7.9, §8.10.4);
   - `"sef"` and `"sef" "dem"` never appear inside the subject `noun-phrase`
