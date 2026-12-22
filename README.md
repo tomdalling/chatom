@@ -82,3 +82,5 @@ Copyright © 2026 Tom Dalling.
   README. You may share and adapt them, even commercially, if you give credit.
 - The code in `bin/` and `site/`, `CLAUDE.md` and the three skills listed above
   are licensed under the [MIT License](LICENSE-MIT.txt).
+- The fonts in `site/fonts/`, Literata and Noto Serif, keep their own
+  [SIL Open Font License](site/fonts/OFL.txt).

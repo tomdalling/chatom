@@ -3,10 +3,11 @@
 
 Usage: bin/build-site [--output DIR]     (default: build/chatom)
 
-Writes three self-contained pages, and touches nothing else in DIR:
+Writes three pages and their fonts, and touches nothing else in DIR:
   index.html       the homepage, from site/home.html (in Chatom)
   dictionary.html  every word in dictionary.sqlite
   spec.html        the full text of chatom.md
+  fonts/           copied from site/fonts/
 
 Exits 1 without writing anything if the homepage uses a word that is not valid
 Chatom, or if the spec has a § reference to a section that doesn't exist.
@@ -18,6 +19,7 @@ import importlib.machinery
 import importlib.util
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -40,6 +42,21 @@ ITEM = re.compile(r"([-*]|\d+\.) +")
 SECTION = re.compile(r"\*\*(\d+(?:\.\d+)+)\b")
 
 
+# A code span that holds Chatom words, letters or sounds, not notation or a file
+# name. These are set as words in italics, the usual style in linguistics.
+WORDS = re.compile(r"(?=.*[a-z])[A-Za-z0-9][A-Za-z0-9 .?!…\"-]*|…[a-z .?…]*|[0-9.]*[0-9]")
+
+# A gloss abbreviation (§1.3), such as PL. "I" is just the English word.
+ABBREVIATION = re.compile(r"\b(?:[A-Z]{2,}|[NVA]-|Q$)")
+
+
+def curly(text):
+    """Turn straight quotes into curly ones."""
+    text = re.sub(r"(^|[\s(\[*/—“‘])\"(?=[^\s.,;:)?!])", r"\1“", text)
+    text = re.sub(r"(^|[\s(\[*/—“‘])'(?=[^\s.,;:)?!])", r"\1‘", text)
+    return text.replace('"', "”").replace("'", "’")
+
+
 def inline(text, page=""):
     """Convert inline Markdown. References link to `page`, the spec's URL."""
     codes = []
@@ -48,15 +65,52 @@ def inline(text, page=""):
         code = m[2]
         if len(m[1]) > 1 and code[0] == code[-1] == " ":
             code = code[1:-1]
-        codes.append(f"<code>{html.escape(code, quote=False)}</code>")
+        # Not .md or .sqlite: a full stop inside a word means a file name.
+        word = WORDS.fullmatch(code) and not re.search(r"\.[a-z]", code)
+        code = html.escape(code, quote=False)
+        if ABBREVIATION.fullmatch(code):
+            codes.append(f"<abbr>{code}</abbr>")
+        else:
+            codes.append(f'<i class="word" lang="art-x-chatom">{code}</i>' if word
+                         else f"<code>{code}</code>")
         return f"\0{len(codes) - 1}\0"
 
     text = re.sub(r"(`+)(.+?)(?<!`)\1(?!`)", stash, text, flags=re.S)
-    text = html.escape(text, quote=False)
+    text = html.escape(curly(text), quote=False)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text, flags=re.S)
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text, flags=re.S)
     text = REF.sub(lambda m: f'<a href="{page}#s{m[1] or m[2]}">{m[0]}</a>', text)
     return re.sub("\0(\\d+)\0", lambda m: codes[int(m[1])], text)
+
+
+def gloss(lines):
+    """Set a Chatom sentence above its word-by-word gloss as aligned words that
+    can wrap. Returns None if the lines are not a two-line example (§1.2)."""
+    lines = [l for l in lines if l.strip()]
+    if len(lines) != 2 or "=" in lines[0]:
+        return None
+    # An opening quotation mark sits just to the left of the column.
+    top, bottom = ([(m.start(1), m[0]) for m in re.finditer(r'"?(\S+)', l)] for l in lines)
+    if [s for s, _ in top] != [s for s, _ in bottom]:
+        return None
+    groups, end = [[]], None
+    for (start, word), (_, meaning) in zip(top, bottom):
+        # A wide gap separates two examples that share a line.
+        if end is not None and start - end >= 4:
+            groups.append([])
+        end = start + max(len(word), len(meaning))
+        meaning = ABBREVIATION.sub(r"<abbr>\g<0></abbr>", html.escape(curly(meaning), quote=False))
+        word = html.escape(curly(word), quote=False)
+        groups[-1].append(f'<span><b lang="art-x-chatom">{word}</b> <span>{meaning}</span></span>')
+    return ('<div class="gloss">'
+            + "".join("<p>" + "\n".join(g) + "</p>" for g in groups) + "</div>")
+
+
+def number(markup):
+    """Mark the section number that opens a heading or a paragraph."""
+    return re.sub(r"^(<strong>)?(\d+(?:\.\d+)*\.?)(</strong>)?(?=[\s<]|$)",
+                  lambda m: f'<span class="num">{m[2]}</span>' + ("" if m[3] else m[1] or ""),
+                  markup)
 
 
 def anchor(text):
@@ -98,8 +152,9 @@ def blocks(lines, tight=False):
             i += 1
         elif line.startswith("```"):
             end = lines.index("```", i + 1)
+            example = gloss(lines[i + 1:end])
             code = html.escape("\n".join(lines[i + 1:end]), quote=False)
-            out.append(f"<pre>{code}</pre>")
+            out.append(example or f"<pre>{code}</pre>")
             i = end + 1
         elif re.match(r"---+$", line):
             out.append("<hr>")
@@ -110,7 +165,7 @@ def blocks(lines, tight=False):
             ident = f' id="s{m[1]}"' if m else ""
             # A heading is never a link, even if it names an appendix.
             text = re.sub(r"</?a\b[^>]*>", "", inline(title))
-            out.append(f"<h{len(marks)}{ident}>{text}</h{len(marks)}>")
+            out.append(f"<h{len(marks)}{ident}>{number(text)}</h{len(marks)}>")
             i += 1
         elif line.startswith("|"):
             end = i
@@ -140,7 +195,11 @@ def blocks(lines, tight=False):
             while end < len(lines) and lines[end].strip() and not starts_block(lines[end]):
                 end += 1
             text = "\n".join(lines[i:end])
-            out.append(inline(text) if tight else f"<p{anchor(text)}>{inline(text)}</p>")
+            # The translation of an example (§1.2) follows it directly.
+            after = out and out[-1].startswith('<div class="gloss">') and text[0] == '"'
+            markup = inline(text) if tight and not after else (
+                f"<p{anchor(text)}{' class=translation' if after else ''}>{number(inline(text))}</p>")
+            out.append(markup)
             i = end
     return "\n".join(out)
 
@@ -157,8 +216,11 @@ def spec_page():
                  f"repeated {sorted(repeated)}")
     toc = "\n".join(f'<li><a href="#{i}">{t}</a></li>'
                     for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
-    contents = f"<details>\n<summary>Contents</summary>\n<ul>\n{toc}\n</ul>\n</details>"
-    return body.replace("</h1>", "</h1>\n" + contents, 1)
+    contents = f"<details class=contents>\n<summary>Contents</summary>\n<ul>\n{toc}\n</ul>\n</details>"
+    # The contents start open only where they fit beside the text (style.css).
+    contents += ("\n<script>document.querySelector('.contents').open = "
+                 "matchMedia('(min-width: 72rem)').matches</script>")
+    return contents + "\n<article>\n" + body + "\n</article>"
 
 
 def dictionary_page():
@@ -173,28 +235,27 @@ def dictionary_page():
         kind = lookup.SUBCLASS_LABELS.get(w["subclass"], w["class"])
         if w["transitivity"]:
             kind += f", {w['transitivity']}"
-        kind = html.escape(kind)
         if w["spec_section"]:
-            kind += " " + inline(w["spec_section"], "spec.html")
-        meaning = html.escape(w["gloss"], quote=False) + "".join(
-            f"<p>{inline(w[k], 'spec.html')}</p>" for k in ("definition", "notes") if w[k])
-        rows.append(f'<tr id="{w["word"]}"><td lang="art-x-chatom">{w["word"]}</td>'
-                    f'<td class="class">{kind}</td><td>{meaning}</td></tr>')
+            kind += " " + w["spec_section"]
+        details = "".join(f'<p class="{k}">{inline(w[k], "spec.html")}</p>'
+                          for k in ("definition", "notes") if w[k])
+        rows.append(f'<div class="entry" id="{w["word"]}">'
+                    f'<dt lang="art-x-chatom">{w["word"]}</dt>'
+                    f'<dd><p><span class="meaning">{html.escape(curly(w["gloss"]), quote=False)}</span> '
+                    f'<span class="class">{inline(kind, "spec.html")}</span></p>{details}</dd></div>')
     return f"""<h1>Dictionary</h1>
-<p>All {len(words)} words of Chatom. Words built with a prefix, such as
-<code>diniam</code> (“eating”), are not listed, because their meaning always
-follows from the root (<a href="spec.html#s20.3">§20.3</a>).</p>
+<p class="lede">All {len(words)} words of Chatom. Words built with a prefix, such as
+<i class="word" lang="art-x-chatom">diniam</i> (“eating”), are not listed, because their
+meaning always follows from the root (<a href="spec.html#s20.3">§20.3</a>).</p>
 <p class="search" hidden><label>Search in Chatom or English
 <input type="search" autocomplete="off" autocapitalize="none" spellcheck="false"></label></p>
 <p id="none" role="status" hidden>No words match.</p>
-<div class="table"><table>
-<thead><tr><th>Word</th><th>Class</th><th>Meaning</th></tr></thead>
-<tbody>
+<dl>
 {chr(10).join(rows)}
-</tbody></table></div>
+</dl>
 <script>
 const box = document.querySelector(".search"), input = box.querySelector("input");
-const rows = [...document.querySelectorAll("tbody tr")];
+const rows = [...document.querySelectorAll(".entry")];
 box.hidden = false;
 input.addEventListener("input", () => {{
   const query = input.value.trim().toLowerCase();
@@ -250,6 +311,7 @@ def main():
     for name, text in pages.items():
         (output / name).write_text(text, encoding="utf-8")
         print(output / name)
+    shutil.copytree(SITE / "fonts", output / "fonts", dirs_exist_ok=True)
 
 
 if __name__ == "__main__":
