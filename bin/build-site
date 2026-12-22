@@ -3,11 +3,12 @@
 
 Usage: bin/build-site [--output DIR]     (default: build/chatom)
 
-Writes three pages and their fonts, and touches nothing else in DIR:
+Writes three pages, their fonts and an image, and touches nothing else in DIR:
   index.html       the homepage, from site/home.html (in Chatom and English)
   dictionary.html  every word in dictionary.sqlite
   spec.html        the full text of chatom.md
   fonts/           copied from site/fonts/
+  preview.png      copied from site/, the image other sites show with a link
 
 Exits 1 without writing anything if the homepage uses a word that is not valid
 Chatom, or if the spec has a § reference to a section that doesn't exist.
@@ -27,6 +28,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 LOOKUP = ROOT / "bin" / "lookup"
+
+# Where the site is published. Link previews need full URLs.
+URL = "https://www.tomdalling.com/chatom/"
 
 NAV = [("./", "Chatom"), ("dictionary.html", "Dictionary"),
        ("spec.html", "Specification"),
@@ -284,12 +288,15 @@ def home_page():
     return body
 
 
-def render(page, name, title, content, lang="en"):
+def render(page, name, title, heading, description, content, lang="en"):
+    """`heading` and `description` are for link previews and search results."""
     links = "\n".join(
         f'<a href="{url}"{" aria-current=page" if url == name else ""}>{label}</a>'
         for url, label in NAV)
     values = {
         "lang": lang, "page": page, "title": title, "content": content,
+        "heading": html.escape(heading), "description": html.escape(description),
+        "site": URL, "url": URL + name.removeprefix("./"),
         "style": (SITE / "style.css").read_text(encoding="utf-8").strip(),
         "nav": f'<nav lang="en">\n{links}\n</nav>',
     }
@@ -304,15 +311,24 @@ def main():
                         help="folder to write the pages to (default: build/chatom)")
     output = parser.parse_args().output.expanduser()
     pages = {
-        "index.html": render("home", "./", "chatom", home_page(), "art-x-chatom"),
-        "dictionary.html": render("dictionary", "dictionary.html", "Chatom dictionary",
+        "index.html": render("home", "./", "chatom", "Chatom: a constructed language",
+                             "A constructed language designed to be completely regular and "
+                             "unambiguous, inspired by English creoles and Jamaican Patois.",
+                             home_page(), "art-x-chatom"),
+        "dictionary.html": render("dictionary", "dictionary.html", "Chatom dictionary", "Chatom dictionary",
+                                  "Every word of the constructed language Chatom, searchable in "
+                                  "Chatom or English.",
                                   dictionary_page()),
-        "spec.html": render("spec", "spec.html", "Chatom specification", spec_page()),
+        "spec.html": render("spec", "spec.html", "Chatom specification", "Chatom specification",
+                            "The complete rules of the constructed language Chatom: sounds, "
+                            "spelling, grammar and every function word.",
+                            spec_page()),
     }
     output.mkdir(parents=True, exist_ok=True)
     for name, text in pages.items():
         (output / name).write_text(text, encoding="utf-8")
         print(output / name)
+    shutil.copyfile(SITE / "preview.png", output / "preview.png")
     shutil.copytree(SITE / "fonts", output / "fonts", dirs_exist_ok=True)
 
 
