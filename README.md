@@ -50,7 +50,7 @@ runs `bin/validate` (replacing any existing pre-commit hook):
 bin/setup
 ```
 
-Build the website (a homepage in Chatom, the dictionary and the full
+Build the website (a homepage in Chatom and English, the dictionary and the full
 specification) from `site/`, `chatom.md` and `dictionary.sqlite`:
 
 ```sh
@@ -58,7 +58,8 @@ bin/build-site                # writes to build/chatom/
 bin/build-site --output DIR   # writes somewhere else
 ```
 
-The build fails if the homepage uses a word that isn't in the dictionary.
+The build fails if the homepage's Chatom uses a word that isn't in the
+dictionary.
 
 ## Working with AI
 

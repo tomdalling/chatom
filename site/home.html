@@ -1,6 +1,15 @@
-<!-- The homepage text. Everything outside tags must be valid Chatom:
-     bin/build-site checks the words, but not the grammar. -->
+<!-- The homepage text, in Chatom and English. Everything outside tags and the
+     English version must be valid Chatom: bin/build-site checks the words, but
+     not the grammar. Keep the two versions in step. The switch works without
+     JavaScript: style.css shows the version whose button is checked. -->
+<fieldset class="switch">
+<legend>tonh</legend>
+<input type="radio" name="tonh" id="in-chatom" autocomplete="off" checked><label for="in-chatom">chatom</label>
+<input type="radio" name="tonh" id="in-english" autocomplete="off"><label for="in-english" lang="en">English</label>
+</fieldset>
 <h1>chatom</h1>
+<div class="versions">
+<div class="chatom">
 <p class="welcome">guan ia pelais tek airi!</p>
 <p>chatom tonh liv pon ia pelais. chatom bi baraniu sinitetik tonh. Tom Dalling
 bin kiriet dea tonh fi wan rizon. dea rizon bi ia. tonh dikiriet bi vaib. chatom
@@ -14,3 +23,20 @@ fail dem tek sef bot dei dem fi AI dem.</p>
 <code>/english-to-chatom</code> mechatom English wod dem. tek
 <code>/chatom-to-english</code> tek chatom wod dem kiriet English wod dem. dea tu
 Agent Skill dem abi pon <a href="https://github.com/tomdalling/chatom">GitHub</a>.</p>
+</div>
+<div class="english" lang="en">
+<p class="welcome">Welcome!</p>
+<p>This is the home of the Chatom language. Chatom is a brand-new constructed
+language. Tom Dalling created it for one reason: making languages is fun. It is
+an analytic/isolating language, like English creoles, and it takes some things
+from Jamaican Patois. Tom made it for people, for machines and for AIs.</p>
+<p>The rules of the language are in <a href="spec.html"><code>chatom.md</code></a>,
+and all of its words are in
+<a href="dictionary.html"><code>dictionary.sqlite</code></a>. You can work with
+those files yourself, but they are meant for AIs.</p>
+<p>Don’t know Chatom? Claude Code can work with you. Use
+<code>/english-to-chatom</code> to turn English into Chatom, and
+<code>/chatom-to-english</code> to turn Chatom into English. Both Agent Skills are
+on <a href="https://github.com/tomdalling/chatom">GitHub</a>.</p>
+</div>
+</div>

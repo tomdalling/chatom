@@ -50,7 +50,7 @@
 - [ ] Check every sentence against the spec, including the grammar rules in Appendix C.
 - [ ] Translate the page back with `chatom-to-english` to confirm it says what you meant.
 - [ ] Finish the styling, and add links to the videos and blog.
-- [ ] Make sure the homepage has no English, including its `<title>` and any meta description.
+- [x] Show the homepage in Chatom by default, with a switch to English.
 - [ ] Publish it through the tomdalling.com repo and check the live URL.
 
 ## Phase 5: Videos (about 5)

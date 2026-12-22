@@ -4,7 +4,7 @@
 Usage: bin/build-site [--output DIR]     (default: build/chatom)
 
 Writes three pages and their fonts, and touches nothing else in DIR:
-  index.html       the homepage, from site/home.html (in Chatom)
+  index.html       the homepage, from site/home.html (in Chatom and English)
   dictionary.html  every word in dictionary.sqlite
   spec.html        the full text of chatom.md
   fonts/           copied from site/fonts/
@@ -268,7 +268,10 @@ input.addEventListener("input", () => {{
 def home_page():
     source = (SITE / "home.html").read_text(encoding="utf-8")
     body = re.sub(r"<!--.*?-->\s*", "", source, flags=re.S).strip()
-    text = re.sub(r"</?code>", "`", body)
+    chatom, found = re.subn(r'<div class="english" lang="en">.*?</div>', "", body, flags=re.S)
+    if found != 1:
+        sys.exit("build-site: site/home.html needs exactly one English version")
+    text = re.sub(r"</?code>", "`", chatom)
     text = html.unescape(re.sub(r"<[^>]+>", " ", text))
     result = subprocess.run([sys.executable, str(LOOKUP), "--json"], input=text,
                             capture_output=True, text=True, encoding="utf-8")
@@ -288,7 +291,7 @@ def render(page, name, title, content, lang="en"):
     values = {
         "lang": lang, "page": page, "title": title, "content": content,
         "style": (SITE / "style.css").read_text(encoding="utf-8").strip(),
-        # The homepage is written purely in Chatom, so it has no English links.
+        # The homepage opens in Chatom, so it has no menu in English.
         "nav": "" if page == "home" else f"<nav>\n{links}\n</nav>",
     }
     template = (SITE / "template.html").read_text(encoding="utf-8")
