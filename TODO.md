@@ -1,0 +1,80 @@
+# Finishing Chatom
+
+## Phase 1: Finish the language
+
+- [x] **Decide ordinal numbers** ("first", "second").
+- [x] **Decide fractions** ("half", "two thirds").
+- [x] **Decide decimals** ("2.5"). This includes how a `.` inside a number is told apart from the end of a sentence (§5.2.5).
+- [x] **Decide on fixed phrases.** Either list more (thank you, sorry, please-equivalent, yes-please) or declare the §21 table complete.
+- [x] **Decide how adapted foreign names are pronounced** (§20.6.5).
+- [x] Write each decision into `chatom.md`, with three-line examples.
+- [x] Remove every **⚠ Not yet specified** marker.
+- [x] Remove §22 and every reference to it, including the one in the introduction.
+- [x] Remove the "Status: draft" note, or replace it with "Version 1.0".
+- [x] Run the full post-edit checklist from `CLAUDE.md`: Appendix A, Appendix C, § references after renumbering, word shapes, example parses, and the two founding principles.
+- [ ] Do a final read-through of the whole spec for consistency and tone.
+- [ ] Search the repo for any leftover "TODO", "draft", "not yet" or "open" wording.
+
+## Phase 2: Dictionary
+
+- [ ] Add any words the new rules need, such as ordinal or fraction words and fixed-phrase words.
+- [ ] Check that every example word in the spec is in the dictionary, or covered by Appendix B.
+- [ ] Run `bin/validate` and get it passing cleanly.
+
+## Phase 3: Repo cleanup
+
+- [ ] Remove the mentions of a parser and tests from `CLAUDE.md` (rule 1) and anywhere else.
+- [ ] Rewrite `README.md`. Drop "Ash v2" and add:
+  - [ ] what Chatom is, in two or three sentences
+  - [ ] status: "complete, v1.0, not maintained"
+  - [ ] how to use `bin/setup`, `bin/lookup` and `bin/validate`
+  - [ ] a note on the AI-assisted workflow (`CLAUDE.md`, skills)
+  - [ ] links to the website, videos and blog post (fill these in later)
+- [ ] Add a licence, for the spec, the dictionary and the code.
+- [ ] Decide what to do with your website scratchpad file: delete it, or move it out of the repo once the site is built.
+- [ ] Decide whether `.claude/` stays in the public repo. I'd keep it.
+- [ ] Make the GitHub repo public, and set its description, topics and website URL.
+- [ ] Tag `v1.0` once all the spec work is in.
+
+## Phase 4: Website (pure Chatom, GitHub Pages)
+
+- [ ] Decide where it lives: a page inside the tomdalling.com repo (e.g. `/chatom/`), or its own repo with a Pages site.
+- [ ] Decide what the page says: what Chatom is, who made it, why, and where the spec and dictionary are.
+- [ ] Write the text in Chatom.
+- [ ] Add any missing words to the dictionary, with your approval for each one.
+- [ ] Check every sentence against the spec, including the grammar rules in Appendix C.
+- [ ] Translate the page back with `chatom-to-english` to confirm it says what you meant.
+- [ ] Build the page: HTML, styling, and links to the repo, spec, videos and blog.
+- [ ] Make sure the page has no English. Decide whether the `<title>` and meta description are Chatom too.
+- [ ] Publish to GitHub Pages and check the live URL.
+
+## Phase 5: Videos (about 5)
+
+- [ ] Pick the final list. My suggested five:
+  1. **Why make an unambiguous language?** The two founding principles, and what "exactly one parse" forces: no commas, no embedded clauses, linking words between clauses.
+  2. **Phonetics: choosing 23 sounds.** Why there's no /h/, /j/, /ʒ/ or /dʒ/, the Australian `r`, why no word ends in `r` or `w`, glides, and the strict syllable shape.
+  3. **Orthography: ASCII, digraphs and capital letters.** Why `sh`, `ch` and `nh` can't be misread (`h` never appears alone), lowercase everywhere, uppercase meaning a foreign name, and code spans so Markdown stays valid Chatom.
+  4. **Pronouns.** Only three, no gender, `dem` for plural, one "we", `sef` for both reflexive and "each other", and `dei` doubling as the possessive link ("dog its egg").
+  5. **Life without prepositions.** Serial verbs (`tek naif kot bared`), core verbs standing in for "with", "to" and "at", and comparison with `pas`.
+  - Alternates: **counting** (`dem` means "anything but exactly one", no mass nouns, "a water"); **designing a language with AI** (the spec as the source of truth, skills, the dictionary database); **word-making** (the three prefixes and the reserved beginnings `di`, `me`, `lai`).
+- [ ] For each video:
+  - [ ] outline it: the problem, the options considered, the decision, the example sentences
+  - [ ] pull the glossed examples from the spec
+  - [ ] record
+  - [ ] edit, caption and make a thumbnail
+  - [ ] upload
+- [ ] Put them in a playlist.
+- [ ] Add the playlist link to the README and the website.
+
+## Phase 6: Blog post (last)
+
+- [ ] Outline it with `blog-beats`.
+- [ ] Write it: what Chatom is, why you made it, what you learned, what it was like working with AI, and links to everything.
+- [ ] Publish it on tomdalling.com.
+- [ ] Add the blog link to the README and the website.
+
+## Phase 7: Close out
+
+- [ ] Do a final check of every link in the README, website, videos and blog.
+- [ ] Announce it wherever you want to.
+- [ ] Archive the GitHub repo, or mark it complete.
