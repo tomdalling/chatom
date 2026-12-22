@@ -590,7 +590,7 @@ big  big  big  dag      an extremely big dog
 dog. This holds for every head noun, including substances (§8.12.2). It does
 not apply to the two kinds of noun that name a kind of thing, not an amount:
 describing nouns (§8.3), which never take `dem`, and the kind in an amount
-phrase (§8.12.7).
+phrase (§8.12.7), except after a fraction (§19.5.3).
 
 **8.5.2** The plural marker `dem` comes directly after the head, like the
 English "-s". In Chatom, **plural** means any amount other than exactly one,
@@ -887,7 +887,8 @@ two  cup  PL   MEAS  water
 
 A unit is an ordinary noun, such as `kop` ("cup"). Any noun may be used as a
 unit. The unit is optional: `tu wata dem` leaves it to context, and
-`tu kop dem a wata` states it.
+`tu kop dem a wata` states it. A fraction, such as "half", is also a unit
+(§19.5).
 
 **8.12.5 Meaning.** An amount phrase "X `a` Y" means only "an amount of Y,
 measured in X". `a` must not be used for any other kind of English "of". "A
@@ -921,7 +922,8 @@ not take a determiner, a possessor, a number, an ordinal or a quantifier. A
 bare kind means the substance in general, and a kind with `dem` means separate
 items: `kop a wata` "a cup of water", `kop a eg dem` "a cup of eggs". The unit
 carries the count, as in `tiri kop dem a wata` "three cups of water", so the
-kind's `dem` never shows an amount.
+kind's `dem` never shows an amount. After a fraction, a kind with or without
+`dem` is read differently (§19.5.3).
 
 **8.12.8 Chains.** Links nest to the left, as in possession chains (§8.8.7).
 Each `dei` or `a` applies to everything before it.
@@ -1709,7 +1711,60 @@ dog  COP  ORD     two  dog
 ```
 "The dog is the second dog." `dag bi namaba tu.` is ungrammatical.
 
-> ⚠ **Not yet specified:** fractions and decimals. See §22.
+### 19.5 Fractions
+
+**19.5.1** A **fraction** is a noun that names an equal part of a whole, such
+as `af` ("half"), `tod` ("third") or `kuata` ("quarter"). Fractions are
+ordinary nouns, listed in the dictionary. `tod` is never the ordinal "third",
+which is `namaba tiri` (§19.4).
+
+**19.5.2** A fraction is used as the unit of an amount phrase (§8.12.4). It is
+counted like any other noun, and takes `dem` by the usual rules (§8.5).
+
+```
+mi  niam  af    a     bared.
+I   eat   half  MEAS  bread
+```
+"I eat half a (loaf of) bread."
+
+```
+mi  niam  tu   tod    dem  a     bared.
+I   eat   two  third  PL   MEAS  bread
+```
+"I eat two thirds of a (loaf of) bread."
+
+**19.5.3 The whole.** After a fraction, the kind names the whole that is
+divided. Its amount is read as it would be outside an amount phrase: with no
+`dem` it is exactly one portion (§8.12.2), and with `dem` it is any other
+amount (§8.12.3). So `af a wata` is half of one portion of water, and
+`af a eg dem` is half of a group of eggs. To state the portion, use a chain
+(§8.12.8):
+
+```
+af    a     kop  a     wata
+half  MEAS  cup  MEAS  water
+```
+"half a cup of water"
+
+**19.5.4** The kind cannot take a determiner, a possessor or a count (§8.12.7).
+To name a fraction of a particular whole, use possession (§8.8.4):
+
+```
+mi  bared  dei  af
+my  bread  its  half
+```
+"half of my bread"
+
+**19.5.5 Mixed numbers.** There is no special form for a whole number plus a
+fraction. Count the fraction instead:
+
+```
+mi  niam  faiv  af    dem  a     bared.
+I   eat   five  half  PL   MEAS  bread
+```
+"I eat two and a half (loaves of) bread." (literally "five halves of a bread")
+
+> ⚠ **Not yet specified:** decimals. See §22.
 
 ---
 
@@ -1880,8 +1935,8 @@ modal (for example `shud` instead of a bare command).
 
 These small parts of the language are still open:
 
-- **Fractions and decimals** (§19). A noun counted with a fraction
-  or decimal takes `dem` (§8.5.2). Only how they are formed is open.
+- **Decimals** (§19). A noun counted with a decimal takes `dem` (§8.5.2). Only
+  how they are formed is open.
 - **More fixed phrases.** Whether more fixed phrases are listed (§21).
 - **Adapted foreign names.** How an adapted foreign name is pronounced
   (§20.6).
@@ -1960,6 +2015,7 @@ fit the examples.
 
 | Word | Class | Meaning | Transitivity |
 |---|---|---|---|
+| `af` | noun | half | — |
 | `airi` | noun | peace | — |
 | `bared` | noun | bread | — |
 | `bad` | noun | bird | — |
@@ -1968,6 +2024,8 @@ fit the examples.
 | `naif` | noun | knife | — |
 | `kiat` | noun | cat | — |
 | `kop` | noun | cup | — |
+| `kuata` | noun | quarter | — |
+| `tod` | noun | third (the fraction) | — |
 | `wata` | noun | water | — |
 | `eg` | noun | egg | — |
 | `fish` | noun | fish | — |

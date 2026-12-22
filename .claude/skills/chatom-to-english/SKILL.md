@@ -66,7 +66,7 @@ If a sentence breaks a rule, list each violation with its § reference, then
 still give a best-effort translation, clearly marked
 **(best effort: ungrammatical)**.
 
-If a sentence touches an open item (§22), such as a fraction or a decimal, say
+If a sentence touches an open item (§22), such as a decimal, say
 that the spec leaves it unspecified. Translate only what the grammar does specify, and don't
 decide the open item.
 
