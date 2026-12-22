@@ -291,8 +291,7 @@ def render(page, name, title, content, lang="en"):
     values = {
         "lang": lang, "page": page, "title": title, "content": content,
         "style": (SITE / "style.css").read_text(encoding="utf-8").strip(),
-        # The homepage opens in Chatom, so it has no menu in English.
-        "nav": "" if page == "home" else f"<nav>\n{links}\n</nav>",
+        "nav": f'<nav lang="en">\n{links}\n</nav>',
     }
     template = (SITE / "template.html").read_text(encoding="utf-8")
     return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], template)
