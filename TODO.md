@@ -44,8 +44,8 @@
 
 - [x] Decide where it lives. `bin/build-site` generates it here, and the built files are copied into `input/static/chatom/` in the tomdalling.com repo.
 - [x] Write the generator, with three pages: a homepage, the dictionary and the full spec.
-- [ ] Decide what the homepage says: what Chatom is, who made it, why, and where the spec and dictionary are.
-- [ ] Write the homepage text in Chatom, replacing the placeholder in `site/home.html`.
+- [x] Decide what the homepage says: what Chatom is, who made it, why, and where the spec and dictionary are.
+- [x] Write the homepage text in Chatom, replacing the placeholder in `site/home.html`.
 - [ ] Add any missing words to the dictionary, with your approval for each one.
 - [ ] Check every sentence against the spec, including the grammar rules in Appendix C.
 - [ ] Translate the page back with `chatom-to-english` to confirm it says what you meant.
