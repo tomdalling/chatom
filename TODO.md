@@ -35,7 +35,7 @@
   - [x] a note on the AI-assisted workflow (`CLAUDE.md`, skills)
   - [ ] links to the website, videos and blog post (fill these in later)
 - [x] Add a licence, for the spec, the dictionary and the code.
-- [ ] Decide what to do with your website scratchpad file: delete it, or move it out of the repo once the site is built.
+- [x] Delete the website scratchpad file.
 - [x] Decide whether `.claude/` stays in the public repo. It stays, because the translation skills in it are important.
 - [x] Make the GitHub repo public, and set its description and topics.
 - [ ] Set the GitHub repo's website URL once the site is live.
