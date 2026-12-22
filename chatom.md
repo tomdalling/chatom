@@ -313,7 +313,8 @@ number words. Each digit stands for its digit word (§19): `23` is read
 stands for `poin`: `2.5` is read `tu poin faiv`. A decimal must be written
 entirely in digits or entirely in words, so `2 poin 5` is ungrammatical. The
 `.` in a decimal can never be mistaken for the end of a sentence, because a
-number is always followed by a head (§8.2), so no sentence ends in a digit.
+number is always followed by a head (§8.2), so a number is never the last thing
+in a sentence.
 
 ### 5.3 Code spans
 
