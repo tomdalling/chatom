@@ -14,7 +14,7 @@
 - [x] Run the full post-edit checklist from `CLAUDE.md`: Appendix A, Appendix C, § references after renumbering, word shapes, example parses, and the two founding principles.
 - [x] **Decide how to say "please".** §21.2 says politeness uses fixed phrases or a modal such as `shud`, but no phrase in §21.1 means "please". Either add one, or make §21.2 say plainly that there isn't one.
 - [x] Do a final read-through of the whole spec for consistency and tone.
-- [ ] Search the repo for any leftover "TODO", "draft", "not yet" or "open" wording.
+- [x] Search the repo for any leftover "TODO", "draft", "not yet" or "open" wording.
 
 ## Phase 2: Dictionary
 
