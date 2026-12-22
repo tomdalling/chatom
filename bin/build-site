@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 LOOKUP = ROOT / "bin" / "lookup"
 
-NAV = [("index.html", "Chatom"), ("dictionary.html", "Dictionary"),
+NAV = [("./", "Chatom"), ("dictionary.html", "Dictionary"),
        ("spec.html", "Specification"),
        ("https://github.com/tomdalling/chatom", "GitHub")]
 
@@ -304,7 +304,7 @@ def main():
                         help="folder to write the pages to (default: build/chatom)")
     output = parser.parse_args().output.expanduser()
     pages = {
-        "index.html": render("home", "index.html", "chatom", home_page(), "art-x-chatom"),
+        "index.html": render("home", "./", "chatom", home_page(), "art-x-chatom"),
         "dictionary.html": render("dictionary", "dictionary.html", "Chatom dictionary",
                                   dictionary_page()),
         "spec.html": render("spec", "spec.html", "Chatom specification", spec_page()),
