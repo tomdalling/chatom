@@ -312,11 +312,12 @@ marks never appear inside a sentence, and they never change the grammar.
 **5.2.5 Digits.** Numbers may be written with the digits `0`–`9` instead of
 number words. Each digit stands for its digit word (§19): `23` is read
 `tu tiri`. In a decimal (§19.6), a `.` with a digit directly on both sides
-stands for `poin`: `2.5` is read `tu poin faiv`. A decimal must be written
-entirely in digits or entirely in words, so `2 poin 5` is ungrammatical. The
-`.` in a decimal can never be mistaken for the end of a sentence, because a
-number is always followed by a head (§8.2), so a number is never the last thing
-in a sentence.
+stands for `poin`: `2.5` is read `tu poin faiv`. A number must be written
+entirely in digits or entirely in words, so `2 tiri` and `2 poin 5` are
+ungrammatical. A number in digits is written as one word, with no spaces:
+`23`, never `2 3`. The `.` in a decimal can never be mistaken for the end of a
+sentence, because a number is always followed by a head (§8.2), so a number is
+never the last thing in a sentence.
 
 ### 5.3 Code spans
 
@@ -2179,8 +2180,8 @@ digit         = "ziro" | "wan" | "tu" | "tiri" | "foa"
   that each contain an uppercase letter, treated as a single word (§20.6).
 - A `noun` may also be a code span, treated as a single word whose contents
   are not Chatom (§5.3). Adjacent code spans are separate nouns.
-- A `number` or `whole-number` may also be written with the digits `0`–`9`
-  (§5.2.5): `23` is `"tu" "tiri"`, and `2.5` is `"tu" "poin" "faiv"`.
+- A `number` or `whole-number` may also be written entirely in the digits
+  `0`–`9` (§5.2.5): `23` is `"tu" "tiri"`, and `2.5` is `"tu" "poin" "faiv"`.
 - Quotation marks enclose whole sentences and are ignored by these rules
   (§5.2.4).
 - Repeating an adjective (§8.4.3) is covered by `adjective*` and `adjective+`.
