@@ -36,9 +36,8 @@
   - [ ] links to the website, videos and blog post (fill these in later)
 - [x] Add a licence, for the spec, the dictionary and the code.
 - [ ] Decide what to do with your website scratchpad file: delete it, or move it out of the repo once the site is built.
-- [ ] Decide whether `.claude/` stays in the public repo. I'd keep it.
+- [x] Decide whether `.claude/` stays in the public repo. It stays, because the translation skills in it are important.
 - [ ] Make the GitHub repo public, and set its description, topics and website URL.
-- [ ] Tag `v1.0` once all the spec work is in.
 
 ## Phase 4: Website (pure Chatom, GitHub Pages)
 
