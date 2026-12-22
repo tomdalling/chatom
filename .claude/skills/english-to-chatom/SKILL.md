@@ -133,7 +133,8 @@ offer more.
 List every new root the user chose as a full proposed row: `word`, `class`,
 `transitivity` (verbs only), `gloss`, `definition`, `notes`. Ask once whether to add all, some or none of
 them. Write only the approved rows, then run `bin/validate`, following the
-`dictionary` skill. Don't commit.
+`dictionary` skill, and commit them straight away as its "Committing" section
+describes.
 
 A chosen word the user declines stays in the translation, marked
 `(not in dictionary)`. Store it nowhere: not in the database, a file or

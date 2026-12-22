@@ -9,7 +9,7 @@ every session. Consider it at all times, for every change to this repository.
 ## Rules
 
 1. **The spec is authoritative.** Everything in this repository (README,
-   parser, dictionary, tests, examples, and anything added later) must conform
+   dictionary, scripts, skills, examples, and anything added later) must conform
    to `chatom.md`.
 2. **The spec wins conflicts.** If code, docs or a request conflicts with
    `chatom.md`, fix the non-spec side, or stop and ask the user. Never change the
