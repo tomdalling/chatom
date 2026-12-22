@@ -140,10 +140,10 @@ Quote SQL strings carefully: a `'` inside a value is written as `''`.
   vowels (§2.1.1).
 - No word begins with `di`, `me` or `lai` (§3.2.1), and no noun, verb or
   adjective begins with `z` (§3.2.2).
-- The rows with a subclass are exactly the words of Appendix A (without the
-  prefixes), with the right class and subclass. Each gloss must match the
-  Meaning column where the spec gives a per-word meaning. The digit glosses
-  are not checked.
+- The rows with a subclass are exactly the words of Appendix A.1–A.3 (A.4 lists
+  prefixes, which are not words), with the right class and subclass. Each gloss
+  must match the Meaning column where the spec gives a per-word meaning. The
+  digit glosses are not checked.
 - Each core verb's transitivity matches Appendix A.3.
 - Every Appendix B word is present with the same class, and every Appendix B
   verb with the same transitivity. Glosses may differ.

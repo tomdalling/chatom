@@ -97,8 +97,6 @@ def expected_spec_words(spec):
         if cells[0] == "Word":
             continue
         words = backticked(cells[0])
-        if any(w.endswith("-") for w in words):
-            continue  # prefixes are not words (they are not stored)
         meaning = cells[1]
         if len(words) == 1:
             glosses = [meaning]

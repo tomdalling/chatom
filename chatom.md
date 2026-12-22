@@ -10,8 +10,9 @@ unambiguous. Its two founding principles are:
    spelling is pronounced exactly one way. If you can read a word, you can say
    it; if you can hear a word, you can spell it. The only exceptions are
    foreign names, which are marked by an uppercase letter and keep the
-   spelling and pronunciation of their source language (§20.6), and code
-   spans, text between backticks that is not Chatom at all (§5.3).
+   spelling and pronunciation of their source language (§20.6); code spans,
+   text between backticks that is not Chatom at all (§5.3); and digits, which
+   are a second way to write number words (§5.2.5).
 
 This document is the complete specification of the grammar and of every
 function word. It is meant to be precise enough to build software from, while
@@ -53,12 +54,13 @@ I   eat   fish  PL
 | `ORD` | ordinal marker (`namaba`) |
 | `N-` `V-` `A-` | noun-, verb- and adjective-making prefixes (`di-`, `me-`, `lai-`) |
 
-All other words are glossed with their English meaning. A pronoun used as a
-possessor (§8.8) is glossed with the English possessive: `mi` as "my", `dei` as
-"their" or "its", `sef` as "own". A following `dem` is still glossed `PL`:
-`mi dem buk` is "my PL book". The linking pronoun `dei` (§8.8.4) is glossed
-"its" after a singular possessor that is a thing or an animal, and "their"
-after any other possessor.
+All other words are glossed with their English meaning. A verb is always
+glossed in its plain form ("eat", never "eats" or "ate"), because Chatom verbs
+never change form (§6.2.1). A pronoun used as a possessor (§8.8) is glossed
+with the English possessive: `mi` as "my", `dei` as "their" or "its", `sef` as
+"own". A following `dem` is still glossed `PL`: `mi dem buk` is "my PL book".
+The linking pronoun `dei` (§8.8.4) is glossed "its" after a singular possessor
+that is a thing or an animal, and "their" after any other possessor.
 
 **1.3.1 No added gender.** Chatom has no gender (§7.2), so glosses and
 translations must not add one that the Chatom does not state. `dei` is glossed
@@ -377,8 +379,9 @@ listed in a separate dictionary, not in this specification.
 
 **6.1.2** The **closed class** of function words is fixed. Every function word
 is defined in this specification. Function words include pronouns, grammatical
-markers, modals, linking words, quantifiers, digit words, the decimal point,
-ordinal markers and prefixes.
+markers, modals, linking words, quantifiers, digit words, the decimal point and
+the ordinal marker. This specification also defines the three prefixes (§20),
+which are parts of words, not words (Appendix A.4).
 
 **6.1.3** This specification also defines a small, fixed set of **general
 nouns** (§15.2) and **core verbs** (§9.3). They are ordinary nouns and verbs,
@@ -411,10 +414,12 @@ fixed phrases built from ordinary sentences (§21).
 1. If it is a code span (text between backticks), it is a noun (§5.3).
 2. If it contains an uppercase letter, it is a foreign name, which is a noun
    (§20.6).
-3. If it is a function word (Appendix A.1), it is that function word.
-4. If it begins with `di`, `me` or `lai`, it is a prefixed word, and the prefix
+3. If it is written in digits, such as `23` or `2.5`, it is a number, which
+   stands for function words (§5.2.5, §19.1.4).
+4. If it is a function word (Appendix A.1), it is that function word.
+5. If it begins with `di`, `me` or `lai`, it is a prefixed word, and the prefix
    gives its class (§20).
-5. Otherwise, look it up in the dictionary. Native names are found here.
+6. Otherwise, look it up in the dictionary. Native names are found here.
 
 **6.3.2** No noun, verb or adjective may be spelled the same as a function word.
 
@@ -758,8 +763,8 @@ always a linking pronoun.
 someone, use the core verb `fi` ("belong to", §9.3):
 
 ```
-buk   fi           mi.
-book  belongs-to   me
+buk   fi         mi.
+book  belong-to  me
 ```
 "The book is mine."
 
@@ -817,7 +822,7 @@ take adjectives.
 
   ```
   dag  niam  fish  an   kiat  niam  fish.
-  dog  eats  fish  and  cat   eats  fish
+  dog  eat   fish  and  cat   eat   fish
   ```
   "The dog and the cat each eat a fish."
 
@@ -950,7 +955,7 @@ eats a fish".
 
 ```
 dag  niam  fish.
-dog  eats  fish
+dog  eat   fish
 ```
 "The dog eats the fish."
 
@@ -974,7 +979,7 @@ with the prefix `me-` is ambitransitive (§20.3); such verbs are not listed
 
 ```
 mi  niam.            mi  niam  fish.            dag  seliep.
-I   eat              I   eat   fish             dog  sleeps
+I   eat              I   eat   fish             dog  sleep
 ```
 "I eat." / "I eat a fish." / "The dog sleeps."
 
@@ -1118,7 +1123,7 @@ whenever an action is in progress at the time being talked about.
 
 ```
 dag  seliep.            dag  am    seliep.
-dog  sleeps             dog  PROG  sleep
+dog  sleep              dog  PROG  sleep
 ```
 "The dog sleeps." / "The dog is sleeping."
 
@@ -1278,7 +1283,7 @@ or "there are". `abi` is intransitive (§9.2), so it never takes an object.
 
 ```
 dag  abi.
-dog  exists
+dog  exist
 ```
 "There is a dog."
 
@@ -1432,7 +1437,7 @@ you  eat   which  thing
 
 ```
 wa     pasin   niam  fish  dem?
-which  person  eats  fish  PL
+which  person  eat   fish  PL
 ```
 "Who eats fish?"
 
@@ -2002,7 +2007,8 @@ NEG  eat   fish   I   ask  you  for  DIST
 ## Appendix A: Words defined in this specification
 
 A.1 lists every function word. A.2 and A.3 list the general nouns and core
-verbs, which are ordinary nouns and verbs (§6.1.3).
+verbs, which are ordinary nouns and verbs (§6.1.3). A.4 lists the prefixes,
+which are parts of words, not words (§6.1.2).
 
 ### A.1 Function words
 
@@ -2032,7 +2038,6 @@ verbs, which are ordinary nouns and verbs (§6.1.3).
 | `ziro` `wan` `tu` `tiri` `foa` `faiv` `sikis` `sefen` `eit` `nain` | digits 0–9 | §19.1 |
 | `poin` | decimal point | §19.6 |
 | `namaba` | ordinal marker | §19.4 |
-| `di-` `me-` `lai-` (`diz-` `mez-` `laiz-` before a vowel) | prefixes: make a noun, verb, adjective | §20 |
 
 ### A.2 General nouns
 
@@ -2060,6 +2065,14 @@ verbs, which are ordinary nouns and verbs (§6.1.3).
 | `pas` | pass, exceed | transitive |
 | `siem` | equal | transitive |
 | `abi` | exist | intransitive |
+
+### A.4 Prefixes
+
+| Prefix | Before a vowel | Makes a… | Section |
+|---|---|---|---|
+| `di-` | `diz-` | noun | §20.2 |
+| `me-` | `mez-` | verb | §20.2 |
+| `lai-` | `laiz-` | adjective | §20.2 |
 
 ---
 

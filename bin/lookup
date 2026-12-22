@@ -116,8 +116,7 @@ def spec_sections():
         if not ref:
             continue
         for word in re.findall(r"`([^`]+)`", cells[0]):
-            if not word.endswith("-"):
-                sections[word] = ref.group(0).rstrip(".")
+            sections[word] = ref.group(0).rstrip(".")
     return sections
 
 
