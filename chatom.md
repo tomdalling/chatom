@@ -18,8 +18,8 @@ function word. It is meant to be precise enough to build software from, while
 remaining readable for someone with only a passing interest in linguistics.
 Technical terms are explained when they first appear.
 
-> **Status: draft.** A few small parts of the language are not yet decided.
-> They are marked **⚠ Not yet specified** and collected in §22.
+> **Status: draft.** One small part of the language is not yet decided. It is
+> marked **⚠ Not yet specified** and listed in §22.
 
 ---
 
@@ -1960,8 +1960,19 @@ phrases. They follow every rule of the grammar.
 | `mi luk iu.` | I see you. | hello |
 | `mi fina luk iu.` | I will see you. | goodbye |
 | `guan ia pelais tek airi.` | Go to this place, take peace. | welcome |
+| `wa tinh am guan?` | What thing is going? | how are you? |
+| `iu bi ripa.` | You are good. | thank you |
+| `dei bi likil tinh.` | It is a small thing. | you're welcome (the reply to thanks) |
+| `mi airi bin guan.` | My peace went away. | sorry (as an apology) |
+| `oi.` | Pay attention. | excuse me (to get someone's attention) |
+| `seliep tek airi.` | Sleep, take peace. | good night |
+| `chug tek airi.` | Drink, take peace. | cheers (when drinking) |
 
-> ⚠ **Not yet specified:** whether more fixed phrases are listed. See §22.
+**21.1.1** In a fixed phrase, `mi` and `iu` take `dem` when they mean more than
+one person, as in any other sentence: `iu dem bi ripa.` thanks several people.
+
+**21.1.2** This list is open. Speakers may use other sentences as fixed phrases.
+Such phrases are not recorded in this specification or in the dictionary.
 
 **21.2** Chatom has no special words for politeness ("please"), emphasis or
 topic. Politeness is expressed through fixed phrases and through the choice of
@@ -1971,9 +1982,8 @@ modal (for example `shud` instead of a bare command).
 
 ## 22. Not yet specified
 
-These small parts of the language are still open:
+This small part of the language is still open:
 
-- **More fixed phrases.** Whether more fixed phrases are listed (§21).
 - **Adapted foreign names.** How an adapted foreign name is pronounced
   (§20.6).
 
@@ -2074,9 +2084,11 @@ fit the examples.
 | `niam` | verb | eat | ambitransitive |
 | `chug` | verb | drink | ambitransitive |
 | `chat` | verb | say, talk | ambitransitive |
+| `oi` | verb | pay attention | ambitransitive |
 | `chatom` | noun | Chatom (the language) | — |
 | `big` | adjective | big | — |
 | `likil` | adjective | small | — |
+| `ripa` | adjective | good | — |
 | `sik` | adjective | sick | — |
 | `tiad` | adjective | tired | — |
 

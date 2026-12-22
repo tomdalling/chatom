@@ -108,8 +108,7 @@ sentences often settle earlier ones. Infer each of these from context:
    "when" or "whenever"; `an` may mean "and then".
 6. **Intensity** (§8.4.3, §12.2.2). Repeated adjectives become stronger
    English: `big big` → "very big" or "huge", `big big big` → "enormous".
-7. **Fixed phrases** (§21) by their meaning: `mi luk iu.` → "Hello." Note
-   which ones §22 still lists as unconfirmed.
+7. **Fixed phrases** (§21) by their meaning: `mi luk iu.` → "Hello."
 8. **Idiomatic words.** Prefixed words and describing-noun phrases become
    the natural English word: `diseliep pelais` → "bedroom", `diniam pasin` →
    "eater", `dag diseliep pelais` → "kennel".
